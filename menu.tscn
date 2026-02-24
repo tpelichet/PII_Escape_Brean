@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwsak7qik1qhi"]
+
+[ext_resource type="Texture2D" uid="uid://b13j5w38c2ylp" path="res://design/fond_Ecran/Jouer.jpg" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://dfkialcp5a57k" path="res://menu.gd" id="1_ouk20"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mae5d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hy44"]
+bg_color = Color(0.79, 0.79, 0.79, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouk20")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1008.00006, 149.00002)
+scale = Vector2(0.29387766, 0.30306122)
+texture = ExtResource("1_lti8b")
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(180, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_mae5d")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_4hy44")
+text = "JOUER"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

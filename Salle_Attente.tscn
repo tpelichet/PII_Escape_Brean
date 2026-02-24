@@ -1,0 +1,183 @@
+[gd_scene load_steps=14 format=3 uid="uid://c1j6pj84um3b3"]
+
+[ext_resource type="Script" uid="uid://dtmiub17es5q7" path="res://salle_attente.gd" id="1_3f54r"]
+[ext_resource type="Texture2D" uid="uid://bd1v2okltkj7r" path="res://design/Elements/Salle/Image vrai/Salle_attente.png" id="2_3f54r"]
+[ext_resource type="Texture2D" uid="uid://btpummbs08mi8" path="res://design/Choix/Salle/couloir_d0.png" id="3_nib7x"]
+[ext_resource type="Texture2D" uid="uid://cnhamvi2w31si" path="res://design/Choix/Salle/couloir_g0.png" id="4_lqdlr"]
+[ext_resource type="Texture2D" uid="uid://vy16tur268qt" path="res://design/Elements/Objet/porte_jour.png" id="5_f32cg"]
+[ext_resource type="Texture2D" uid="uid://ekqtqgc0erqg" path="res://design/Elements/Objet/interrupteur_jour.png" id="6_g658i"]
+[ext_resource type="Texture2D" uid="uid://cp5erus43a1ec" path="res://design/Elements/Objet/horloge_fond.png" id="7_dp0re"]
+[ext_resource type="Texture2D" uid="uid://bqiheyp5s0rbi" path="res://design/Elements/Perso/Gm_normal.png" id="7_n2fhi"]
+[ext_resource type="Texture2D" uid="uid://d3wb3kvwerfhd" path="res://design/Elements/Perso/Gm_peur.png" id="8_dp0re"]
+[ext_resource type="Texture2D" uid="uid://belvrfmnhlj0u" path="res://design/Elements/Perso/Gm_morte.png" id="9_dpmpb"]
+[ext_resource type="FontFile" uid="uid://d1f1my20upx78" path="res://design/gameovercre1.ttf" id="10_n2fhi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dp0re"]
+bg_color = Color(0, 0, 0, 0.7254902)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpmpb"]
+bg_color = Color(0.13800001, 0.15, 0.105000004, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+
+[node name="SalleAttente" type="Node2D"]
+script = ExtResource("1_3f54r")
+
+[node name="fond_ecran" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("2_3f54r")
+
+[node name="couloir_d0" type="TextureButton" parent="."]
+offset_left = 901.99994
+offset_top = 576.99994
+offset_right = 1626.0
+offset_bottom = 757.99994
+scale = Vector2(0.31, 0.31)
+texture_normal = ExtResource("3_nib7x")
+
+[node name="couloir_g0" type="TextureButton" parent="."]
+offset_left = 24.0
+offset_top = 580.0
+offset_right = 751.0
+offset_bottom = 758.0
+scale = Vector2(0.31, 0.31)
+texture_normal = ExtResource("4_lqdlr")
+
+[node name="porte_Dubois" type="TextureButton" parent="."]
+offset_left = 804.99994
+offset_top = 100.99999
+offset_right = 1154.0
+offset_bottom = 783.0
+scale = Vector2(0.55, 0.55)
+texture_normal = ExtResource("5_f32cg")
+
+[node name="interrupteur_1" type="TextureButton" parent="."]
+offset_left = 673.99994
+offset_top = 258.0
+offset_right = 1034.0
+offset_bottom = 617.0
+scale = Vector2(0.14, 0.14)
+texture_normal = ExtResource("6_g658i")
+
+[node name="horloge" type="TextureButton" parent="."]
+offset_left = 523.0
+offset_top = 53.999992
+offset_right = 1228.0
+offset_bottom = 757.0
+scale = Vector2(0.18, 0.18)
+texture_normal = ExtResource("7_dp0re")
+
+[node name="gm_normal" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(589.00006, 424.00003)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_n2fhi")
+
+[node name="gm_peur" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(585.99994, 426.99997)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_dp0re")
+
+[node name="gm_morte" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(591.99994, 431.99997)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_dpmpb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dp0re")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Texte" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Personne" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Texte"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.90000004, 0, 1)
+theme_override_fonts/font = ExtResource("10_n2fhi")
+theme_override_font_sizes/font_size = 22
+text = "Mamie :"
+
+[node name="Discussion" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Texte"]
+custom_minimum_size = Vector2(1029, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_n2fhi")
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[node name="Espace_TB" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 20
+
+[node name="Choix" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_n2fhi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_dpmpb")
+text = "Ouvrir"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+
+[node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_n2fhi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_dpmpb")
+text = "Toquer"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+
+[node name="Button3" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_n2fhi")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_dpmpb")
+text = "Ecouter"
+
+[connection signal="pressed" from="couloir_d0" to="." method="_on_couloir_d_0_pressed"]
+[connection signal="pressed" from="couloir_g0" to="." method="_on_couloir_g_0_pressed"]
+[connection signal="pressed" from="porte_Dubois" to="." method="_on_porte_dubois_pressed"]
+[connection signal="pressed" from="interrupteur_1" to="." method="_on_interrupteur_1_pressed"]
+[connection signal="pressed" from="horloge" to="." method="_on_horloge_pressed"]

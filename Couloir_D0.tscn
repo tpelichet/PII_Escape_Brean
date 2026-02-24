@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://27urf5corqqx"]
+
+[ext_resource type="Script" uid="uid://b0syqxsbtwjw0" path="res://couloir_d_0.gd" id="1_ojjsv"]
+
+[node name="CouloirD0" type="Node2D"]
+script = ExtResource("1_ojjsv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+color = Color(0.92536247, 0.7693599, 0.72947174, 1)
+
+[node name="Button2" type="Button" parent="."]
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 3.0
+offset_left = 50.0
+offset_top = 570.0
+offset_right = 200.0
+offset_bottom = 630.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Salle d'Attente"
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 138.0
+offset_top = 245.00002
+offset_right = 393.0
+offset_bottom = 294.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+text = "Appuyer sur la toilette à droite
+pour gagner !"
+
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
