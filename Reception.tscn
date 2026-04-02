@@ -1,0 +1,170 @@
+[gd_scene load_steps=17 format=3 uid="uid://27urf5corqqx"]
+
+[ext_resource type="Script" uid="uid://b0syqxsbtwjw0" path="res://Reception.gd" id="1_brldv"]
+[ext_resource type="Texture2D" uid="uid://cxxmeajhp4h5j" path="res://design/Salle/Reception.png" id="2_4o4qv"]
+[ext_resource type="Texture2D" uid="uid://bdfa4jobwfmh6" path="res://design/Bouton/Salle_Attente_g.png" id="3_34jk5"]
+[ext_resource type="Texture2D" uid="uid://bxn36cb7x3pyh" path="res://design/Perso/Rec_brouillon.png" id="3_ckca2"]
+[ext_resource type="Texture2D" uid="uid://bfgb2trwb6wto" path="res://design/Objet/porte_exterieur_ouverte.png" id="3_wdb1e"]
+[ext_resource type="Texture2D" uid="uid://cgyii6f5fvglx" path="res://design/Objet/porte_exterieur_fermee.png" id="4_6omxa"]
+[ext_resource type="Texture2D" uid="uid://3wu0bklvjthu" path="res://design/Objet/reception.png" id="4_g3np5"]
+[ext_resource type="Texture2D" uid="uid://covxlw045fbqx" path="res://design/Bouton/Lumiere_bouton.png" id="4_pfiin"]
+[ext_resource type="Texture2D" uid="uid://d4jew4ry2djeq" path="res://design/Objet/tel.png" id="5_34jk5"]
+[ext_resource type="Texture2D" uid="uid://x6jo0fg0x0lj" path="res://design/Objet/fontaine.png" id="5_bssu5"]
+[ext_resource type="Texture2D" uid="uid://3d867fqq07s3" path="res://design/Objet/glace.png" id="6_28qtf"]
+[ext_resource type="Texture2D" uid="uid://b8a3e1347qsil" path="res://design/Objet/pot_vide.png" id="8_yee51"]
+[ext_resource type="Texture2D" uid="uid://b4gqm44ka8nri" path="res://design/Objet/pot_bonbon.png" id="9_wdb1e"]
+[ext_resource type="FontFile" uid="uid://d1f1my20upx78" path="res://design/gameovercre1.ttf" id="13_6omxa"]
+[ext_resource type="AudioStream" uid="uid://b3ohsysqis6k7" path="res://son/sonnerie.wav" id="14_bssu5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bssu5"]
+bg_color = Color(0, 0, 0, 0.7254902)
+
+[node name="Reception" type="Node2D"]
+script = ExtResource("1_brldv")
+
+[node name="fond_ecran" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("2_4o4qv")
+
+[node name="porte_exterieur_ouverte" type="TextureButton" parent="."]
+visible = false
+offset_left = 213.0
+offset_top = 66.0
+offset_right = 1387.0
+offset_bottom = 756.0
+scale = Vector2(0.67, 0.67)
+texture_normal = ExtResource("3_wdb1e")
+
+[node name="porte_exterieur_fermee" type="TextureButton" parent="."]
+offset_left = 432.0
+offset_top = 102.00001
+offset_right = 1069.0
+offset_bottom = 776.0
+scale = Vector2(0.555, 0.555)
+texture_normal = ExtResource("4_6omxa")
+
+[node name="fontaine" type="Sprite2D" parent="."]
+position = Vector2(215, 390)
+scale = Vector2(0.455, 0.455)
+texture = ExtResource("5_bssu5")
+
+[node name="glace" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.6666667)
+position = Vector2(209, 245)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_28qtf")
+
+[node name="receptionniste" type="TextureButton" parent="."]
+offset_left = 784.0
+offset_top = 208.0
+offset_right = 1144.0
+offset_bottom = 568.0
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("3_ckca2")
+
+[node name="reception" type="Sprite2D" parent="."]
+position = Vector2(938, 434)
+scale = Vector2(0.488, 0.488)
+texture = ExtResource("4_g3np5")
+
+[node name="salle_attente" type="TextureButton" parent="."]
+offset_left = 24.0
+offset_top = 580.0
+offset_right = 1232.0
+offset_bottom = 882.0
+scale = Vector2(0.21, 0.21)
+texture_normal = ExtResource("3_34jk5")
+
+[node name="PointLight2D" type="PointLight2D" parent="salle_attente"]
+position = Vector2(540.4761, 123.80963)
+scale = Vector2(0.75385463, 1.125542)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_pfiin")
+
+[node name="tel" type="TextureButton" parent="."]
+offset_left = 797.0
+offset_top = 305.99997
+offset_right = 1356.0
+offset_bottom = 721.0
+scale = Vector2(0.13, 0.13)
+texture_normal = ExtResource("5_34jk5")
+
+[node name="pot_vide" type="TextureButton" parent="."]
+offset_left = 1068.0
+offset_top = 309.0
+offset_right = 1409.0
+offset_bottom = 737.0
+scale = Vector2(0.12, 0.12)
+texture_normal = ExtResource("8_yee51")
+
+[node name="pot_bonbon" type="TextureButton" parent="."]
+offset_left = 1067.0001
+offset_top = 309.00003
+offset_right = 1415.0001
+offset_bottom = 740.0
+scale = Vector2(0.12, 0.12)
+texture_normal = ExtResource("9_wdb1e")
+
+[node name="ombre" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0.09952506, 0.39140186, 0.42707708, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -63.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_bssu5")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Ligne" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Discussion" type="RichTextLabel" parent="CanvasLayer/PanelContainer/MarginContainer/Ligne"]
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("13_6omxa")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ecran_noir" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="sonnerie" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_bssu5")
+
+[connection signal="pressed" from="porte_exterieur_fermee" to="." method="_on_porte_exterieur_fermee_pressed"]
+[connection signal="pressed" from="receptionniste" to="." method="_on_receptionniste_pressed"]
+[connection signal="pressed" from="salle_attente" to="." method="_on_salle_attente_pressed"]
+[connection signal="pressed" from="tel" to="." method="_on_tel_pressed"]
+[connection signal="pressed" from="pot_vide" to="." method="_on_pot_vide_pressed"]
+[connection signal="pressed" from="pot_bonbon" to="." method="_on_pot_bonbon_pressed"]

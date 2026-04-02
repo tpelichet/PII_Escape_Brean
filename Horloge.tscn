@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bipou0j51djkl"]
+[gd_scene load_steps=3 format=3 uid="uid://bipou0j51djkl"]
 
-[ext_resource type="Texture2D" uid="uid://cp5erus43a1ec" path="res://design/Elements/Objet/horloge_fond.png" id="1_1o1qd"]
+[ext_resource type="Script" uid="uid://dnl3i8jrwd0mu" path="res://Horloge.gd" id="1_1apxb"]
+[ext_resource type="Texture2D" uid="uid://df5xxg61qnx3h" path="res://design/Objet/Horloge/horloge_fond.png" id="2_1apxb"]
 
 [node name="Horloge" type="Node2D"]
+script = ExtResource("1_1apxb")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_right = 1152.0
@@ -10,5 +12,15 @@ offset_bottom = 648.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(817.00006, 324.00003)
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("1_1o1qd")
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_1apxb")
+
+[node name="retour" type="Button" parent="."]
+offset_left = 148.0
+offset_top = 527.0
+offset_right = 268.0
+offset_bottom = 558.0
+text = "Retour
+"
+
+[connection signal="pressed" from="retour" to="." method="_on_retour_pressed"]

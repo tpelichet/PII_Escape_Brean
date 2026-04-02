@@ -1,58 +1,61 @@
-[gd_scene load_steps=14 format=3 uid="uid://c1j6pj84um3b3"]
+[gd_scene load_steps=17 format=3 uid="uid://c1j6pj84um3b3"]
 
-[ext_resource type="Script" uid="uid://dtmiub17es5q7" path="res://salle_attente.gd" id="1_3f54r"]
-[ext_resource type="Texture2D" uid="uid://bd1v2okltkj7r" path="res://design/Elements/Salle/Image vrai/Salle_attente.png" id="2_3f54r"]
-[ext_resource type="Texture2D" uid="uid://btpummbs08mi8" path="res://design/Choix/Salle/couloir_d0.png" id="3_nib7x"]
-[ext_resource type="Texture2D" uid="uid://cnhamvi2w31si" path="res://design/Choix/Salle/couloir_g0.png" id="4_lqdlr"]
-[ext_resource type="Texture2D" uid="uid://vy16tur268qt" path="res://design/Elements/Objet/porte_jour.png" id="5_f32cg"]
-[ext_resource type="Texture2D" uid="uid://ekqtqgc0erqg" path="res://design/Elements/Objet/interrupteur_jour.png" id="6_g658i"]
-[ext_resource type="Texture2D" uid="uid://cp5erus43a1ec" path="res://design/Elements/Objet/horloge_fond.png" id="7_dp0re"]
-[ext_resource type="Texture2D" uid="uid://bqiheyp5s0rbi" path="res://design/Elements/Perso/Gm_normal.png" id="7_n2fhi"]
-[ext_resource type="Texture2D" uid="uid://d3wb3kvwerfhd" path="res://design/Elements/Perso/Gm_peur.png" id="8_dp0re"]
-[ext_resource type="Texture2D" uid="uid://belvrfmnhlj0u" path="res://design/Elements/Perso/Gm_morte.png" id="9_dpmpb"]
+[ext_resource type="Texture2D" uid="uid://dnq1ar6o4sjap" path="res://design/Salle/SalleAttente.png" id="1_dpmpb"]
+[ext_resource type="Script" uid="uid://dafc5uo5g8fw6" path="res://Salle_Attente.gd" id="1_lbdf7"]
+[ext_resource type="Texture2D" uid="uid://by21dcdrdbnqe" path="res://design/Bouton/Reception.png" id="3_r4570"]
+[ext_resource type="Texture2D" uid="uid://covxlw045fbqx" path="res://design/Bouton/Lumiere_bouton.png" id="4_dpmpb"]
+[ext_resource type="Texture2D" uid="uid://duo3jvor0c5y4" path="res://design/Bouton/Ascenseur.png" id="5_3m6xn"]
+[ext_resource type="Texture2D" uid="uid://d1ydcnwxnjjyj" path="res://design/Objet/porte_jour.png" id="5_f32cg"]
+[ext_resource type="Texture2D" uid="uid://d0wk2omrpms5n" path="res://design/Objet/interrupteur_jour.png" id="6_g658i"]
+[ext_resource type="Texture2D" uid="uid://cqe2ljn1wmgxx" path="res://design/Objet/Horloge/horloge_jour.png" id="7_dp0re"]
+[ext_resource type="Texture2D" uid="uid://c601d26g8yssk" path="res://design/Perso/Gm_normal.png" id="7_n2fhi"]
+[ext_resource type="Texture2D" uid="uid://mq5vssevgmw6" path="res://design/Perso/Gm_peur.png" id="8_dp0re"]
+[ext_resource type="Texture2D" uid="uid://o51ggjn3firm" path="res://design/Perso/Gm_morte.png" id="9_dpmpb"]
 [ext_resource type="FontFile" uid="uid://d1f1my20upx78" path="res://design/gameovercre1.ttf" id="10_n2fhi"]
+[ext_resource type="Texture2D" uid="uid://b4c3t7fokocgn" path="res://design/Objet/porte_ouverte.png" id="12_lbdf7"]
+[ext_resource type="AudioStream" uid="uid://b62o4lcjj86cs" path="res://son/porte_salle_attente.wav" id="14_r4570"]
+[ext_resource type="AudioStream" uid="uid://dtjvx1frby31o" path="res://son/toc.mp3" id="15_3m6xn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dp0re"]
 bg_color = Color(0, 0, 0, 0.7254902)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpmpb"]
-bg_color = Color(0.13800001, 0.15, 0.105000004, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-expand_margin_left = 10.0
-expand_margin_top = 5.0
-expand_margin_right = 10.0
-expand_margin_bottom = 5.0
-
 [node name="SalleAttente" type="Node2D"]
-script = ExtResource("1_3f54r")
+script = ExtResource("1_lbdf7")
 
 [node name="fond_ecran" type="Sprite2D" parent="."]
 position = Vector2(576, 324)
-scale = Vector2(0.91, 0.91)
-texture = ExtResource("2_3f54r")
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_dpmpb")
 
-[node name="couloir_d0" type="TextureButton" parent="."]
-offset_left = 901.99994
-offset_top = 576.99994
-offset_right = 1626.0
-offset_bottom = 757.99994
-scale = Vector2(0.31, 0.31)
-texture_normal = ExtResource("3_nib7x")
+[node name="reception" type="TextureButton" parent="."]
+offset_left = 876.0
+offset_top = 577.0
+offset_right = 2084.0
+offset_bottom = 902.0
+scale = Vector2(0.21, 0.21)
+texture_normal = ExtResource("3_r4570")
 
-[node name="couloir_g0" type="TextureButton" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="reception"]
+position = Vector2(595.23804, 152.38097)
+scale = Vector2(0.83231, 1.1688312)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_dpmpb")
+
+[node name="ascenseur" type="TextureButton" parent="."]
 offset_left = 24.0
 offset_top = 580.0
 offset_right = 751.0
 offset_bottom = 758.0
-scale = Vector2(0.31, 0.31)
-texture_normal = ExtResource("4_lqdlr")
+scale = Vector2(0.21, 0.21)
+texture_normal = ExtResource("5_3m6xn")
+
+[node name="PointLight2D" type="PointLight2D" parent="ascenseur"]
+position = Vector2(602.3809, 147.61896)
+scale = Vector2(0.8357212, 1.1688311)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_dpmpb")
 
 [node name="porte_Dubois" type="TextureButton" parent="."]
 offset_left = 804.99994
@@ -78,11 +81,13 @@ offset_bottom = 757.0
 scale = Vector2(0.18, 0.18)
 texture_normal = ExtResource("7_dp0re")
 
-[node name="gm_normal" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(589.00006, 424.00003)
+[node name="gm_normal" type="TextureButton" parent="."]
+offset_left = 499.00015
+offset_top = 313.0
+offset_right = 954.0001
+offset_bottom = 879.0
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("7_n2fhi")
+texture_normal = ExtResource("7_n2fhi")
 
 [node name="gm_peur" type="Sprite2D" parent="."]
 visible = false
@@ -96,6 +101,16 @@ position = Vector2(591.99994, 431.99997)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("9_dpmpb")
 
+[node name="porte_ouverte" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(901.5, 289)
+scale = Vector2(0.55043226, 0.5532545)
+texture = ExtResource("12_lbdf7")
+
+[node name="ombre" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0.09952506, 0.39140186, 0.42707708, 1)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 visible = false
 
@@ -104,10 +119,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -70.0
+offset_top = -63.0
 grow_horizontal = 2
 grow_vertical = 0
-size_flags_vertical = 0
+size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_dp0re")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer"]
@@ -117,67 +132,44 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
+[node name="Ligne" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="Texte" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Discussion" type="RichTextLabel" parent="CanvasLayer/PanelContainer/MarginContainer/Ligne"]
+clip_contents = false
 layout_mode = 2
-
-[node name="Personne" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Texte"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.90000004, 0, 1)
-theme_override_fonts/font = ExtResource("10_n2fhi")
-theme_override_font_sizes/font_size = 22
-text = "Mamie :"
-
-[node name="Discussion" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Texte"]
-custom_minimum_size = Vector2(1029, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("10_n2fhi")
-theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("10_n2fhi")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 autowrap_mode = 2
 
-[node name="Espace_TB" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
-visible = false
-layout_mode = 2
-theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 20
+[node name="ecran_noir" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="Choix" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
-visible = false
-layout_mode = 2
+[node name="son_porte" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_r4570")
 
-[node name="Button" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("10_n2fhi")
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_dpmpb")
-text = "Ouvrir"
+[node name="toc_toc" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_3m6xn")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
-layout_mode = 2
-theme_override_constants/margin_left = 100
-
-[node name="Button2" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("10_n2fhi")
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_dpmpb")
-text = "Toquer"
-
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
-layout_mode = 2
-theme_override_constants/margin_left = 100
-
-[node name="Button3" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/Choix"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("10_n2fhi")
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_dpmpb")
-text = "Ecouter"
-
-[connection signal="pressed" from="couloir_d0" to="." method="_on_couloir_d_0_pressed"]
-[connection signal="pressed" from="couloir_g0" to="." method="_on_couloir_g_0_pressed"]
+[connection signal="pressed" from="reception" to="." method="_on_reception_pressed"]
+[connection signal="pressed" from="reception" to="." method="_on_couloir_d_0_pressed"]
+[connection signal="pressed" from="ascenseur" to="." method="_on_couloir_g_0_pressed"]
+[connection signal="pressed" from="ascenseur" to="." method="_on_ascenseur_pressed"]
 [connection signal="pressed" from="porte_Dubois" to="." method="_on_porte_dubois_pressed"]
 [connection signal="pressed" from="interrupteur_1" to="." method="_on_interrupteur_1_pressed"]
 [connection signal="pressed" from="horloge" to="." method="_on_horloge_pressed"]
+[connection signal="pressed" from="gm_normal" to="." method="_on_gm_normal_pressed"]

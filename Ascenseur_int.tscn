@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://7678yem21g62"]
+
+[ext_resource type="Script" uid="uid://dlfj765kw7rqa" path="res://ascenseur_int.gd" id="1_thc0v"]
+
+[node name="Ascenseur_Int" type="Node2D"]
+script = ExtResource("1_thc0v")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+color = Color(0.95514446, 0.78090864, 0.45545053, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 138.0
+offset_top = 245.00002
+offset_right = 393.0
+offset_bottom = 294.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+text = "Clic clac !"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="."]
+offset_left = 148.0
+offset_top = 527.0
+offset_right = 268.0
+offset_bottom = 558.0
+text = "Sortir"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
