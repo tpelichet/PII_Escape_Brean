@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://c1j6pj84um3b3"]
+[gd_scene load_steps=36 format=3 uid="uid://c1j6pj84um3b3"]
 
 [ext_resource type="Texture2D" uid="uid://dnq1ar6o4sjap" path="res://design/Salle/SalleAttente.png" id="1_dpmpb"]
 [ext_resource type="Script" uid="uid://dafc5uo5g8fw6" path="res://Salle_Attente.gd" id="1_lbdf7"]
@@ -7,17 +7,44 @@
 [ext_resource type="Texture2D" uid="uid://duo3jvor0c5y4" path="res://design/Bouton/Ascenseur.png" id="5_3m6xn"]
 [ext_resource type="Texture2D" uid="uid://d1ydcnwxnjjyj" path="res://design/Objet/porte_jour.png" id="5_f32cg"]
 [ext_resource type="Texture2D" uid="uid://d0wk2omrpms5n" path="res://design/Objet/interrupteur_jour.png" id="6_g658i"]
-[ext_resource type="Texture2D" uid="uid://cqe2ljn1wmgxx" path="res://design/Objet/Horloge/horloge_jour.png" id="7_dp0re"]
 [ext_resource type="Texture2D" uid="uid://c601d26g8yssk" path="res://design/Perso/Gm_normal.png" id="7_n2fhi"]
+[ext_resource type="Texture2D" uid="uid://c71hmerf16vci" path="res://design/Objet/porte_Dubois0_ouverte.png" id="7_qq4mm"]
+[ext_resource type="Texture2D" uid="uid://ypieuvf1miw0" path="res://design/Objet/porte_ouverte_fin.png" id="8_deei2"]
 [ext_resource type="Texture2D" uid="uid://mq5vssevgmw6" path="res://design/Perso/Gm_peur.png" id="8_dp0re"]
+[ext_resource type="Texture2D" uid="uid://c6oxeig2kqy5q" path="res://design/Objet/Horloge/horloge_petite.png" id="8_pvawp"]
 [ext_resource type="Texture2D" uid="uid://o51ggjn3firm" path="res://design/Perso/Gm_morte.png" id="9_dpmpb"]
+[ext_resource type="Texture2D" uid="uid://cmmm5wac4kmf8" path="res://design/Objet/Horloge/Aiguilles/aig_chat.png" id="9_wkip2"]
+[ext_resource type="Texture2D" uid="uid://e3o5mnssd0pn" path="res://design/Objet/Horloge/Aiguilles/aig_hippopotame.png" id="9_xljuk"]
 [ext_resource type="FontFile" uid="uid://d1f1my20upx78" path="res://design/gameovercre1.ttf" id="10_n2fhi"]
+[ext_resource type="Script" uid="uid://cscg58f1u1irp" path="res://mini_aiguille_hippopotame.gd" id="10_wkip2"]
+[ext_resource type="Script" uid="uid://dkttutcueg6xh" path="res://mini_aiguille_chat.gd" id="10_xljuk"]
+[ext_resource type="Texture2D" uid="uid://dmkc30b4rujh1" path="res://design/Objet/Horloge/Aiguilles/aig_papillon.png" id="11_qhvnk"]
 [ext_resource type="Texture2D" uid="uid://b4c3t7fokocgn" path="res://design/Objet/porte_ouverte.png" id="12_lbdf7"]
+[ext_resource type="Script" uid="uid://c6atty5dd8nst" path="res://mini_aiguille_papillon.gd" id="12_qq4mm"]
+[ext_resource type="Texture2D" uid="uid://bugju5ht37chc" path="res://design/Objet/Horloge/Aiguilles/aig_lesard.png" id="13_deei2"]
+[ext_resource type="Script" uid="uid://coeehu36ey2yw" path="res://mini_aiguille_lesard.gd" id="14_bi28x"]
 [ext_resource type="AudioStream" uid="uid://b62o4lcjj86cs" path="res://son/porte_salle_attente.wav" id="14_r4570"]
 [ext_resource type="AudioStream" uid="uid://dtjvx1frby31o" path="res://son/toc.mp3" id="15_3m6xn"]
+[ext_resource type="Texture2D" uid="uid://0448nhpue37" path="res://design/Salle/ecran1_fin.png" id="24_l0mis"]
+[ext_resource type="Texture2D" uid="uid://nt2mljm5jgvj" path="res://design/Salle/ecran2_fin.png" id="25_slbs8"]
+[ext_resource type="AudioStream" uid="uid://dl7bqlo4joidn" path="res://son/musique_fin.mp3" id="26_deei2"]
+[ext_resource type="Texture2D" uid="uid://bql8vw0fh3u06" path="res://design/Salle/ecran3_fin.png" id="26_oled1"]
+[ext_resource type="AudioStream" uid="uid://crt102vlc37bk" path="res://son/succes.mp3" id="27_bi28x"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uxhjx"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3wwmp"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pvawp"]
+light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dp0re"]
 bg_color = Color(0, 0, 0, 0.7254902)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_l0mis"]
+light_mode = 1
 
 [node name="SalleAttente" type="Node2D"]
 script = ExtResource("1_lbdf7")
@@ -65,6 +92,26 @@ offset_bottom = 783.0
 scale = Vector2(0.55, 0.55)
 texture_normal = ExtResource("5_f32cg")
 
+[node name="porte_Dubois0_ouverte" type="TextureButton" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_uxhjx")
+offset_left = 804.99994
+offset_top = 100.99999
+offset_right = 1154.0
+offset_bottom = 783.0
+scale = Vector2(0.624, 0.624)
+texture_normal = ExtResource("7_qq4mm")
+
+[node name="porte_ouverte_fin" type="TextureButton" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_3wwmp")
+offset_left = 804.99994
+offset_top = 100.99999
+offset_right = 1154.0
+offset_bottom = 783.0
+scale = Vector2(0.624, 0.624)
+texture_normal = ExtResource("8_deei2")
+
 [node name="interrupteur_1" type="TextureButton" parent="."]
 offset_left = 673.99994
 offset_top = 258.0
@@ -74,12 +121,41 @@ scale = Vector2(0.14, 0.14)
 texture_normal = ExtResource("6_g658i")
 
 [node name="horloge" type="TextureButton" parent="."]
-offset_left = 523.0
-offset_top = 53.999992
-offset_right = 1228.0
-offset_bottom = 757.0
-scale = Vector2(0.18, 0.18)
-texture_normal = ExtResource("7_dp0re")
+offset_left = 516.0
+offset_top = 85.0
+offset_right = 1437.0
+offset_bottom = 981.0
+scale = Vector2(0.14, 0.14)
+texture_normal = ExtResource("8_pvawp")
+
+[node name="aiguille_hippopotame" type="Sprite2D" parent="."]
+position = Vector2(581, 147)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("9_xljuk")
+offset = Vector2(0, -271.42896)
+script = ExtResource("10_wkip2")
+
+[node name="aiguille_chat" type="Sprite2D" parent="."]
+position = Vector2(581, 146.99997)
+scale = Vector2(0.091, 0.091)
+texture = ExtResource("9_wkip2")
+offset = Vector2(0, -257.14282)
+script = ExtResource("10_xljuk")
+
+[node name="aiguille_papillon" type="Sprite2D" parent="."]
+position = Vector2(581, 147)
+scale = Vector2(0.091, 0.091)
+texture = ExtResource("11_qhvnk")
+offset = Vector2(0, -290.10925)
+script = ExtResource("12_qq4mm")
+
+[node name="aiguille_lesard" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_pvawp")
+position = Vector2(581, 147)
+scale = Vector2(0.091, 0.091)
+texture = ExtResource("13_deei2")
+offset = Vector2(0, -290.1089)
+script = ExtResource("14_bi28x")
 
 [node name="gm_normal" type="TextureButton" parent="."]
 offset_left = 499.00015
@@ -159,17 +235,57 @@ size_flags_horizontal = 0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="ecran1_fin" type="TextureRect" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_l0mis")
+offset_left = -4.999878
+offset_top = 7.0000305
+offset_right = 998.0001
+offset_bottom = 568.0
+scale = Vector2(1.1525425, 1.1515151)
+mouse_filter = 0
+texture = ExtResource("24_l0mis")
+
+[node name="ecran2_fin" type="TextureRect" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_l0mis")
+offset_left = -4.999878
+offset_top = 7.0000305
+offset_right = 998.0001
+offset_bottom = 568.0
+scale = Vector2(1.1525425, 1.1515151)
+mouse_filter = 0
+texture = ExtResource("25_slbs8")
+
+[node name="ecran3_fin" type="TextureRect" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_l0mis")
+offset_left = -4.999878
+offset_top = 7.0000305
+offset_right = 998.0001
+offset_bottom = 568.0
+scale = Vector2(1.1525425, 1.1515151)
+mouse_filter = 0
+texture = ExtResource("26_oled1")
+
 [node name="son_porte" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("14_r4570")
 
 [node name="toc_toc" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_3m6xn")
 
-[connection signal="pressed" from="reception" to="." method="_on_reception_pressed"]
+[node name="musique_fin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_deei2")
+
+[node name="succes" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("27_bi28x")
+
 [connection signal="pressed" from="reception" to="." method="_on_couloir_d_0_pressed"]
+[connection signal="pressed" from="reception" to="." method="_on_reception_pressed"]
 [connection signal="pressed" from="ascenseur" to="." method="_on_couloir_g_0_pressed"]
 [connection signal="pressed" from="ascenseur" to="." method="_on_ascenseur_pressed"]
 [connection signal="pressed" from="porte_Dubois" to="." method="_on_porte_dubois_pressed"]
+[connection signal="pressed" from="porte_Dubois0_ouverte" to="." method="_on_porte_dubois_0_ouverte_pressed"]
 [connection signal="pressed" from="interrupteur_1" to="." method="_on_interrupteur_1_pressed"]
 [connection signal="pressed" from="horloge" to="." method="_on_horloge_pressed"]
 [connection signal="pressed" from="gm_normal" to="." method="_on_gm_normal_pressed"]

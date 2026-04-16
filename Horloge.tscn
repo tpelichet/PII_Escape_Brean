@@ -1,7 +1,99 @@
-[gd_scene load_steps=3 format=3 uid="uid://bipou0j51djkl"]
+[gd_scene load_steps=55 format=3 uid="uid://bipou0j51djkl"]
 
 [ext_resource type="Script" uid="uid://dnl3i8jrwd0mu" path="res://Horloge.gd" id="1_1apxb"]
 [ext_resource type="Texture2D" uid="uid://df5xxg61qnx3h" path="res://design/Objet/Horloge/horloge_fond.png" id="2_1apxb"]
+[ext_resource type="Texture2D" uid="uid://qh5fcx8pxl7a" path="res://design/Objet/Horloge/inventaire.png" id="3_nufaq"]
+[ext_resource type="Texture2D" uid="uid://ddvvyuvdb0yvw" path="res://design/Objet/Horloge/Boutons/bouton_lion.png" id="3_w23or"]
+[ext_resource type="Texture2D" uid="uid://dl5qhn36sbeir" path="res://design/Objet/bouton_retour.png" id="4_fa8lb"]
+[ext_resource type="Texture2D" uid="uid://covxlw045fbqx" path="res://design/Bouton/Lumiere_bouton.png" id="4_nufaq"]
+[ext_resource type="Texture2D" uid="uid://hrw4kvcvbcjc" path="res://design/Objet/Horloge/Boutons/bouton_chat.png" id="4_nxlq4"]
+[ext_resource type="Texture2D" uid="uid://u0mcgeipqxts" path="res://design/Objet/Horloge/Boutons/bouton_touffe.png" id="5_h5x0q"]
+[ext_resource type="Script" uid="uid://dwx18tu76xurs" path="res://sac_hippopotame.gd" id="6_31rni"]
+[ext_resource type="Texture2D" uid="uid://c1y1yca7k53g3" path="res://design/Objet/Horloge/Boutons/bouton_mante.png" id="6_o80np"]
+[ext_resource type="Texture2D" uid="uid://dmtev4vvpkryt" path="res://design/Objet/Horloge/Boutons/bouton_hippopotame.png" id="7_833ut"]
+[ext_resource type="Texture2D" uid="uid://dnb155nkaplcx" path="res://design/Objet/bouton_inventaire.png" id="8_0ypf0"]
+[ext_resource type="Texture2D" uid="uid://2j0leujpi51y" path="res://design/Objet/Horloge/bouton_mettre_horloge.png" id="8_jme4p"]
+[ext_resource type="Texture2D" uid="uid://e4ufosd4dm4n" path="res://design/Objet/Horloge/Boutons/bouton_poisson.png" id="8_o2qmp"]
+[ext_resource type="Script" uid="uid://dedstlkafsvee" path="res://sac_papillon.gd" id="8_qbmvm"]
+[ext_resource type="Texture2D" uid="uid://bvgt5bfr4wjjf" path="res://design/Objet/Horloge/Boutons/bouton_araignee.png" id="9_3aymn"]
+[ext_resource type="Texture2D" uid="uid://bgg1c5lydrb55" path="res://design/Objet/Horloge/bouton_enlever_horloge.png" id="10_dosxr"]
+[ext_resource type="Script" uid="uid://c8ew8hinyiylq" path="res://sac_chat.gd" id="10_lahds"]
+[ext_resource type="Texture2D" uid="uid://cqdlc25jtckop" path="res://design/Objet/Horloge/Boutons/bouton_papillon.png" id="10_liyxx"]
+[ext_resource type="Texture2D" uid="uid://dof1758j12f04" path="res://design/Objet/Horloge/Boutons/bouton_lesard.png" id="11_n0y1d"]
+[ext_resource type="Texture2D" uid="uid://cdjoeh47ghltt" path="res://design/Objet/Horloge/Boutons/bouton_hippocampe.png" id="12_lqokr"]
+[ext_resource type="Texture2D" uid="uid://dlp5xtcfrhsp2" path="res://design/Objet/Horloge/Boutons/bouton_souris.png" id="13_piqc8"]
+[ext_resource type="Texture2D" uid="uid://8k2a8halryq0" path="res://design/Objet/Horloge/Boutons/bouton_chauve_souris.png" id="14_nbp1x"]
+[ext_resource type="AudioStream" uid="uid://b6bm50578jfdl" path="res://son/sa.wav" id="15_cg1ov"]
+[ext_resource type="Texture2D" uid="uid://cmmm5wac4kmf8" path="res://design/Objet/Horloge/Aiguilles/aig_chat.png" id="15_nxlq4"]
+[ext_resource type="AudioStream" uid="uid://foj1vxh0yil3" path="res://son/ligne.wav" id="16_chn83"]
+[ext_resource type="Script" uid="uid://cb5wqo83jqvsc" path="res://aiguille_chat.gd" id="16_h5x0q"]
+[ext_resource type="AudioStream" uid="uid://d8ymiyja662i" path="res://son/sur.wav" id="17_wsfys"]
+[ext_resource type="AudioStream" uid="uid://bn2vqodi4n2s5" path="res://son/moi.wav" id="18_cgecd"]
+[ext_resource type="AudioStream" uid="uid://e8hln7uf46ur" path="res://son/deux.wav" id="19_ntcap"]
+[ext_resource type="AudioStream" uid="uid://baxngmvmrijpb" path="res://son/fois.wav" id="20_5a5xr"]
+[ext_resource type="AudioStream" uid="uid://6rgu7hhfnp0p" path="res://son/par.wav" id="21_dfpr1"]
+[ext_resource type="AudioStream" uid="uid://bfttdllry40lv" path="res://son/jour.wav" id="22_ccsps"]
+[ext_resource type="AudioStream" uid="uid://c3twhjpkxtlca" path="res://son/mi.wav" id="23_je7c3"]
+[ext_resource type="AudioStream" uid="uid://d3bxkps2782pm" path="res://son/nutes.wav" id="24_nufaq"]
+[ext_resource type="AudioStream" uid="uid://okdn883vboc" path="res://son/et.wav" id="25_fa8lb"]
+[ext_resource type="AudioStream" uid="uid://dycmunfkf2j8y" path="res://son/heures.wav" id="26_chn83"]
+[ext_resource type="Texture2D" uid="uid://e3o5mnssd0pn" path="res://design/Objet/Horloge/Aiguilles/aig_hippopotame.png" id="27_dfpr1"]
+[ext_resource type="Texture2D" uid="uid://dmkc30b4rujh1" path="res://design/Objet/Horloge/Aiguilles/aig_papillon.png" id="29_cgecd"]
+[ext_resource type="Script" uid="uid://cse77mlrr4f7u" path="res://aiguille_papillon.gd" id="29_wsfys"]
+[ext_resource type="Texture2D" uid="uid://bugju5ht37chc" path="res://design/Objet/Horloge/Aiguilles/aig_lesard.png" id="31_5a5xr"]
+[ext_resource type="Script" uid="uid://cage4ngwa3dq3" path="res://aiguille_hippopotame.gd" id="31_fa8lb"]
+[ext_resource type="Script" uid="uid://cg7eh7vb0si2v" path="res://aiguille_lesard.gd" id="32_dfpr1"]
+[ext_resource type="Shader" uid="uid://cbkuqfqc50cs7" path="res://aiguille_selectionnee.gdshader" id="37_dosxr"]
+[ext_resource type="AudioStream" uid="uid://1vyxuofnet6t" path="res://son/echec.mp3" id="41_31rni"]
+[ext_resource type="AudioStream" uid="uid://cyxtfk4etath2" path="res://son/porte_ouverte.mp3" id="42_qbmvm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xdrt0"]
+shader = ExtResource("37_dosxr")
+shader_parameter/actif = false
+shader_parameter/couleur_selection = Color(1, 1, 1, 1)
+shader_parameter/vitesse = 3.0
+shader_parameter/intensite = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_31rni"]
+shader = ExtResource("37_dosxr")
+shader_parameter/actif = false
+shader_parameter/couleur_selection = Color(1, 1, 1, 1)
+shader_parameter/vitesse = 3.0
+shader_parameter/intensite = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qbmvm"]
+shader = ExtResource("37_dosxr")
+shader_parameter/actif = false
+shader_parameter/couleur_selection = Color(1, 1, 1, 1)
+shader_parameter/vitesse = 3.0
+shader_parameter/intensite = 1.2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fa8lb"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6k62n"]
+shader = ExtResource("37_dosxr")
+shader_parameter/actif = false
+shader_parameter/couleur_selection = Color(1, 1, 1, 1)
+shader_parameter/vitesse = 3.0
+shader_parameter/intensite = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_28iae"]
+shader = ExtResource("37_dosxr")
+shader_parameter/actif = false
+shader_parameter/couleur_selection = Color(1, 1, 1, 1)
+shader_parameter/vitesse = 3.0
+shader_parameter/intensite = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dosxr"]
+shader = ExtResource("37_dosxr")
+shader_parameter/actif = false
+shader_parameter/couleur_selection = Color(1, 1, 1, 1)
+shader_parameter/vitesse = 3.0
+shader_parameter/intensite = 1.2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5a5xr"]
+light_mode = 1
 
 [node name="Horloge" type="Node2D"]
 script = ExtResource("1_1apxb")
@@ -10,17 +102,359 @@ script = ExtResource("1_1apxb")
 offset_right = 1152.0
 offset_bottom = 648.0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="horloge_fond" type="Sprite2D" parent="."]
 position = Vector2(817.00006, 324.00003)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("2_1apxb")
 
-[node name="retour" type="Button" parent="."]
-offset_left = 148.0
-offset_top = 527.0
-offset_right = 268.0
-offset_bottom = 558.0
-text = "Retour
-"
+[node name="inventaire" type="Sprite2D" parent="."]
+position = Vector2(272, 351)
+scale = Vector2(0.80999994, 0.80999994)
+texture = ExtResource("3_nufaq")
 
-[connection signal="pressed" from="retour" to="." method="_on_retour_pressed"]
+[node name="sac_hippopotame" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("ShaderMaterial_xdrt0")
+offset_left = 75.0
+offset_top = -298.0
+offset_right = 228.0
+offset_bottom = 396.0
+rotation = 0.35319224
+scale = Vector2(0.175, 0.175)
+pivot_offset = Vector2(75.24512, 613.9259)
+texture_normal = ExtResource("27_dfpr1")
+script = ExtResource("6_31rni")
+metadata/_edit_use_anchors_ = true
+
+[node name="sac_papillon" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("ShaderMaterial_31rni")
+offset_left = 122.999985
+offset_top = -300.00006
+offset_right = 276.0
+offset_bottom = 393.99994
+rotation = 0.6841493
+scale = Vector2(0.23, 0.23)
+pivot_offset = Vector2(75.24512, 613.9259)
+texture_normal = ExtResource("29_cgecd")
+script = ExtResource("8_qbmvm")
+metadata/_edit_use_anchors_ = true
+
+[node name="sac_chat" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("ShaderMaterial_qbmvm")
+offset_left = 255.00002
+offset_top = -387.0
+offset_right = 408.0
+offset_bottom = 307.0
+rotation = -2.328068
+scale = Vector2(0.23, 0.23)
+pivot_offset = Vector2(75.24512, 613.9259)
+texture_normal = ExtResource("15_nxlq4")
+script = ExtResource("10_lahds")
+metadata/_edit_use_anchors_ = true
+
+[node name="sac_lesard" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("CanvasItemMaterial_fa8lb")
+offset_left = 306.0
+offset_top = -401.0
+offset_right = 458.99997
+offset_bottom = 293.0
+rotation = -2.527287
+scale = Vector2(0.23, 0.23)
+pivot_offset = Vector2(75.24512, 613.9259)
+texture_normal = ExtResource("31_5a5xr")
+metadata/_edit_use_anchors_ = true
+
+[node name="bouton_mettre_horloge" type="TextureButton" parent="."]
+visible = false
+offset_left = 142.0
+offset_top = 444.0
+offset_right = 1214.0
+offset_bottom = 687.0
+scale = Vector2(0.24, 0.24)
+texture_normal = ExtResource("8_jme4p")
+
+[node name="PointLight2D" type="PointLight2D" parent="bouton_mettre_horloge"]
+position = Vector2(538.0953, 121.13109)
+scale = Vector2(0.7572657, 1.0578995)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_nufaq")
+
+[node name="bouton_enlever_horloge" type="TextureButton" parent="."]
+visible = false
+offset_left = 143.0
+offset_top = 444.0
+offset_right = 1214.0
+offset_bottom = 694.0
+scale = Vector2(0.24, 0.24)
+texture_normal = ExtResource("10_dosxr")
+
+[node name="PointLight2D" type="PointLight2D" parent="bouton_enlever_horloge"]
+position = Vector2(536.01196, 119.04769)
+scale = Vector2(0.754281, 1.0389595)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_nufaq")
+
+[node name="bouton_inventaire" type="TextureButton" parent="."]
+offset_left = 147.99998
+offset_top = 341.99985
+offset_right = 973.0
+offset_bottom = 532.9999
+scale = Vector2(0.29, 0.29)
+texture_normal = ExtResource("8_0ypf0")
+
+[node name="PointLight2D" type="PointLight2D" parent="bouton_inventaire"]
+position = Vector2(414.28574, 92.85729)
+scale = Vector2(0.5798881, 0.800865)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_nufaq")
+
+[node name="bouton_retour" type="TextureButton" parent="."]
+offset_left = 141.0
+offset_top = 38.0
+offset_right = 1349.0
+offset_bottom = 363.0
+scale = Vector2(0.21, 0.21)
+texture_normal = ExtResource("4_fa8lb")
+
+[node name="PointLight2D" type="PointLight2D" parent="bouton_retour"]
+position = Vector2(604.76135, 142.85657)
+scale = Vector2(0.83231, 1.1688312)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("4_nufaq")
+
+[node name="bouton_mante" type="TextureButton" parent="."]
+offset_left = 760.0
+offset_top = 53.0
+offset_right = 1280.0
+offset_bottom = 556.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("6_o80np")
+
+[node name="bouton_hippopotame" type="TextureButton" parent="."]
+offset_left = 871.0
+offset_top = 82.00001
+offset_right = 1368.0
+offset_bottom = 585.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("7_833ut")
+
+[node name="bouton_poisson" type="TextureButton" parent="."]
+offset_left = 949.0
+offset_top = 164.0
+offset_right = 1479.0
+offset_bottom = 667.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("8_o2qmp")
+
+[node name="bouton_araignee" type="TextureButton" parent="."]
+offset_left = 974.0
+offset_top = 267.0
+offset_right = 1509.0
+offset_bottom = 773.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("9_3aymn")
+
+[node name="bouton_papillon" type="TextureButton" parent="."]
+offset_left = 948.0
+offset_top = 374.0
+offset_right = 1478.0
+offset_bottom = 877.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("10_liyxx")
+
+[node name="bouton_souris" type="TextureButton" parent="."]
+offset_left = 873.0
+offset_top = 446.0
+offset_right = 1415.0
+offset_bottom = 1003.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("13_piqc8")
+
+[node name="bouton_creniere" type="TextureButton" parent="."]
+offset_left = 760.0
+offset_top = 487.0
+offset_right = 1292.0
+offset_bottom = 990.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("5_h5x0q")
+
+[node name="bouton_chauve_souris" type="TextureButton" parent="."]
+offset_left = 648.0
+offset_top = 452.0
+offset_right = 1171.0
+offset_bottom = 985.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("14_nbp1x")
+
+[node name="bouton_chat" type="TextureButton" parent="."]
+offset_left = 570.0
+offset_top = 380.0
+offset_right = 1121.0
+offset_bottom = 883.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("4_nxlq4")
+
+[node name="bouton_hippocampe" type="TextureButton" parent="."]
+offset_left = 544.0
+offset_top = 273.0
+offset_right = 1055.0
+offset_bottom = 776.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("12_lqokr")
+
+[node name="bouton_lesard" type="TextureButton" parent="."]
+offset_left = 572.0
+offset_top = 162.0
+offset_right = 1072.0
+offset_bottom = 665.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("11_n0y1d")
+
+[node name="bouton_lion" type="TextureButton" parent="."]
+offset_left = 647.0
+offset_top = 76.00001
+offset_right = 1144.0
+offset_bottom = 579.0
+scale = Vector2(0.225, 0.225)
+texture_normal = ExtResource("3_w23or")
+
+[node name="son_mante" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_cg1ov")
+
+[node name="son_hippopotame" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_chn83")
+
+[node name="son_poisson" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_wsfys")
+
+[node name="son_araignee" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_cgecd")
+
+[node name="son_papillon" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_ntcap")
+
+[node name="son_souris" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_5a5xr")
+
+[node name="son_creniere" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_dfpr1")
+
+[node name="son_chauve_souris" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_ccsps")
+
+[node name="son_chat" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_je7c3")
+
+[node name="son_hippocampe" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_nufaq")
+
+[node name="son_lesard" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_fa8lb")
+
+[node name="son_lion" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_chn83")
+
+[node name="echec" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("41_31rni")
+
+[node name="son_porte_ouverte" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("42_qbmvm")
+
+[node name="centre_horloge" type="Marker2D" parent="."]
+position = Vector2(817, 324)
+
+[node name="aiguille_hippopotame" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("ShaderMaterial_6k62n")
+offset_left = 742.0
+offset_top = -291.0
+offset_right = 895.0
+offset_bottom = 403.0
+rotation = -0.010197401
+scale = Vector2(0.35, 0.35)
+pivot_offset = Vector2(75.24512, 613.9259)
+texture_normal = ExtResource("27_dfpr1")
+script = ExtResource("31_fa8lb")
+metadata/_edit_use_anchors_ = true
+
+[node name="aiguille_papillon" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("ShaderMaterial_28iae")
+offset_left = 754.6151
+offset_top = -312.95267
+offset_right = 894.6151
+offset_bottom = 381.04733
+rotation = -0.010197401
+scale = Vector2(0.45, 0.45)
+pivot_offset = Vector2(63.220337, 637.90137)
+texture_normal = ExtResource("29_cgecd")
+script = ExtResource("29_wsfys")
+metadata/_edit_use_anchors_ = true
+
+[node name="aiguille_chat" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("ShaderMaterial_dosxr")
+offset_left = 749.0
+offset_top = -254.00005
+offset_right = 889.0
+offset_bottom = 388.99994
+rotation = -0.010197401
+scale = Vector2(0.45, 0.45)
+pivot_offset = Vector2(68.17822, 577.6144)
+texture_normal = ExtResource("15_nxlq4")
+script = ExtResource("16_h5x0q")
+metadata/_edit_use_anchors_ = true
+
+[node name="aiguille_lesard" type="TextureButton" parent="." groups=["aiguilles"]]
+material = SubResource("CanvasItemMaterial_5a5xr")
+offset_left = 760.6008
+offset_top = -312.8844
+offset_right = 900.6008
+offset_bottom = 381.1156
+rotation = -0.010197401
+scale = Vector2(0.45, 0.45)
+pivot_offset = Vector2(56.532715, 636.46765)
+texture_normal = ExtResource("31_5a5xr")
+script = ExtResource("32_dfpr1")
+metadata/_edit_use_anchors_ = true
+
+[node name="ombre" type="CanvasModulate" parent="."]
+visible = false
+color = Color(0.09952506, 0.39140186, 0.42707708, 1)
+
+[connection signal="button_down" from="sac_hippopotame" to="." method="_on_sac_hippopotame_button_down"]
+[connection signal="button_down" from="sac_hippopotame" to="sac_hippopotame" method="_on_button_down"]
+[connection signal="button_up" from="sac_hippopotame" to="sac_hippopotame" method="_on_button_up"]
+[connection signal="button_down" from="sac_papillon" to="." method="_on_sac_papillon_button_down"]
+[connection signal="button_down" from="sac_papillon" to="sac_papillon" method="_on_button_down"]
+[connection signal="button_up" from="sac_papillon" to="sac_papillon" method="_on_button_up"]
+[connection signal="button_down" from="sac_chat" to="." method="_on_sac_chat_button_down"]
+[connection signal="button_down" from="sac_chat" to="sac_chat" method="_on_button_down"]
+[connection signal="button_up" from="sac_chat" to="sac_chat" method="_on_button_up"]
+[connection signal="button_down" from="sac_lesard" to="." method="_on_sac_lesard_button_down"]
+[connection signal="button_down" from="sac_lesard" to="sac_lesard" method="_on_button_down"]
+[connection signal="button_up" from="sac_lesard" to="sac_lesard" method="_on_button_up"]
+[connection signal="pressed" from="bouton_mettre_horloge" to="." method="_on_bouton_mettre_horloge_pressed"]
+[connection signal="pressed" from="bouton_enlever_horloge" to="." method="_on_bouton_enlever_horloge_pressed"]
+[connection signal="pressed" from="bouton_inventaire" to="." method="_on_bouton_inventaire_pressed"]
+[connection signal="pressed" from="bouton_retour" to="." method="_on_bouton_retour_pressed"]
+[connection signal="pressed" from="bouton_mante" to="." method="_on_bouton_mante_pressed"]
+[connection signal="pressed" from="bouton_hippopotame" to="." method="_on_bouton_hippopotame_pressed"]
+[connection signal="pressed" from="bouton_poisson" to="." method="_on_bouton_poisson_pressed"]
+[connection signal="pressed" from="bouton_araignee" to="." method="_on_bouton_araignee_pressed"]
+[connection signal="pressed" from="bouton_papillon" to="." method="_on_bouton_papillon_pressed"]
+[connection signal="pressed" from="bouton_souris" to="." method="_on_bouton_souris_pressed"]
+[connection signal="pressed" from="bouton_creniere" to="." method="_on_bouton_creniere_pressed"]
+[connection signal="pressed" from="bouton_chauve_souris" to="." method="_on_bouton_chauve_souris_pressed"]
+[connection signal="pressed" from="bouton_chat" to="." method="_on_bouton_chat_pressed"]
+[connection signal="pressed" from="bouton_hippocampe" to="." method="_on_bouton_hippocampe_pressed"]
+[connection signal="pressed" from="bouton_lesard" to="." method="_on_bouton_lesard_pressed"]
+[connection signal="pressed" from="bouton_lion" to="." method="_on_bouton_lion_pressed"]
+[connection signal="button_down" from="aiguille_hippopotame" to="aiguille_hippopotame" method="_on_button_down"]
+[connection signal="button_up" from="aiguille_hippopotame" to="aiguille_hippopotame" method="_on_button_up"]
+[connection signal="button_down" from="aiguille_papillon" to="aiguille_papillon" method="_on_button_down"]
+[connection signal="button_up" from="aiguille_papillon" to="aiguille_papillon" method="_on_button_up"]
+[connection signal="button_down" from="aiguille_chat" to="aiguille_chat" method="_on_button_down"]
+[connection signal="button_up" from="aiguille_chat" to="aiguille_chat" method="_on_button_up"]
+[connection signal="button_down" from="aiguille_lesard" to="aiguille_lesard" method="_on_button_down"]
+[connection signal="button_up" from="aiguille_lesard" to="aiguille_lesard" method="_on_button_up"]

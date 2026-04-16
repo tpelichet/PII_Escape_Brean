@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqe2ljn1wmgxx"
-path="res://.godot/imported/horloge_jour.png-fd51cfa82e09f0fe297d438484144d6e.ctex"
+uid="uid://ypieuvf1miw0"
+path="res://.godot/imported/porte_ouverte_fin.png-59a1d584ee60f2b13d63bc8406ca2811.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://design/Objet/Horloge/horloge_jour.png"
-dest_files=["res://.godot/imported/horloge_jour.png-fd51cfa82e09f0fe297d438484144d6e.ctex"]
+source_file="res://design/Objet/porte_ouverte_fin.png"
+dest_files=["res://.godot/imported/porte_ouverte_fin.png-59a1d584ee60f2b13d63bc8406ca2811.ctex"]
 
 [params]
 

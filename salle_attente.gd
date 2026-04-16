@@ -26,7 +26,7 @@ var scenarios = {
 		{"type": "message", "quoi": "Mamie : Tu sais petit, le temps est un concept bien subjectif. (S)"},
 		{"type": "message", "quoi": "Mamie : A ton age, on s'agace vite et on s'emerveille de tout. N'importe quel cretin peut trouver de quoi occuper sa petite cervelle. (S)"},
 		{"type": "message", "quoi": "Mamie : Mais plus tu vielli, plus tu dois user de creativite pour te sentir exister. Pour trouver le sens face a cette grande mascarade. (S)"},
-		{"type": "message", "quoi": "Mamie : Du haut de mes 156 ans je sais de quoi je parle ! J'en ai vu des vertes et des pas mures. (S)"},
+		{"type": "message", "quoi": "Mamie : Et je sais de quoi je parle ! Du haut de mes 156 ans, j'en ai vu des vertes et des pas mures. (S)"},
 		{"type": "message", "quoi": "Mamie : Par exemple, la naissance de ton pere quand j'avais 17 ans a failli m'achever. (S)"},
 		{"type": "message", "quoi": "Mamie : Bon tu te fiches mon histoire. De toute maniere je te l'ai deja racconter trop de fois. Je crois quoi que je commence a radoter. J'espere ne pas finir comme ton pere. Son cas m'attriste profondement. (S)"}
 	],
@@ -46,7 +46,7 @@ var scenarios = {
 	"choix_toquer": [
 		{"type": "action",  "nom": "ouvrir_porte"},
 		{"type": "message", "quoi": "Docteur : Bonjour Ben. Nous avons fini. Tu vas enfin pouvoir rentrer avec tes parents. (S)"},
-		{"type": "message", "quoi": "Maman : Oh desole mon petit Ben. Nous allons rentrer a la maison. Papa et moi devons te parler de quelque chose d'important. (S)"},
+		{"type": "message", "quoi": "Maman : Oh desole mon petit Ben, tu dois attendre depuis si longtemps ! Nous allons rentrer a la maison. Papa et moi devons te parler de quelque chose d'important. (S)"},
 		{"type": "choix_double", "nom": "choix_parents_lisa", "quoi": "Suivre mes parents (A) --------- Demander si je peux aller dire aurevoir a Lisa (Z)"}
 	],
 	"ecouter_gm_vie": [
@@ -82,10 +82,25 @@ func _ready():
 	boite_dialogue.visible = false
 	$porte_ouverte.visible = false
 	
+	$aiguille_hippopotame.visible = false
+	$aiguille_papillon.visible = false
+	$aiguille_chat.visible = false
+	$aiguille_lesard.visible = false
+	
 	if Data.lumiere == false:
-		$ombre.visible = true;
+		$ombre.visible = true
+		if Data.aiguille_lesard:
+			$aiguille_lesard.visible = true
 	else:
-		$ombre.visible = false;
+		$ombre.visible = false
+		$aiguille_lesard.visible = false
+	
+	if Data.aiguille_chat :
+		$aiguille_chat.visible = true
+	if Data.aiguille_papillon :
+		$aiguille_papillon.visible = true
+	if Data.aiguille_hippopotame :
+		$aiguille_hippopotame.visible = true
 	
 	if Data.gm_en_vie == false:
 		$gm_normal.visible = false
@@ -93,6 +108,15 @@ func _ready():
 		$gm_morte.visible = false
 	else:
 		$gm_normal.visible = true
+	
+	if (-0.3*PI/6 < Data.angle_lesard) and (Data.angle_lesard < 0.3*PI/6) and (6.7*PI/6 < Data.angle_papillon) and (Data.angle_papillon < 7.3*PI/6) and (8.7*PI/6 < Data.angle_chat) and (Data.angle_chat < 9.3*PI/6) and (1.7*PI/6 < Data.angle_hippopotame) and (Data.angle_hippopotame < 2.3*PI/6):
+		Data.porte_Dubois0_ouverte = true
+		$porte_Dubois.visible = false
+		$porte_Dubois0_ouverte.visible = true
+	else:
+		Data.porte_Dubois0_ouverte = false
+		$porte_Dubois.visible = true
+		$porte_Dubois0_ouverte.visible = false
 
 # FONCTION DE GESTION DES MESSAGES :
 func afficher_message(le_texte: String):
@@ -213,10 +237,13 @@ func _input(event):
 			match nom_du_choix:
 				"choix_bonbon": partition_nommee = "choix_bonbon_oui"
 				"choix_ecouter_toquer": 
+					if not Data.gm_en_vie:
+						Data.choix_Lisa = true
 					partition_nommee = "ecouter_gm_vie" if Data.gm_en_vie else "ecouter_gm_morte"
 				"choix_parents_lisa": partition_nommee = "choix_Parents"
 				"choix_bonbon_parfum": 
 					Data.bonbon_menthe +=1
+					$succes.play()
 					fermer_tout_dialogue()
 		
 		# Gestion de Z :
@@ -225,6 +252,7 @@ func _input(event):
 				"choix_bonbon": partition_nommee = "choix_bonbon_non"
 				"choix_bonbon_parfum":
 					Data.bonbon_caramel +=1
+					$succes.play()
 					fermer_tout_dialogue()
 				"choix_ecouter_toquer": partition_nommee = "choix_toquer"
 				"choix_parents_lisa": 
@@ -236,6 +264,7 @@ func _input(event):
 			match nom_du_choix:
 				"choix_bonbon_parfum":
 					Data.bonbon_pomme +=1
+					$succes.play()
 					fermer_tout_dialogue()
 
 		# Charger la partition :
@@ -247,7 +276,6 @@ func mourir_mamie():
 	$gm_morte.visible = false
 	boite_dialogue.visible = false
 	Data.gm_en_vie = false 
-	$horloge.visible = true
 	dialogue_actif = false
 
 # Interrupteur :
@@ -256,12 +284,15 @@ func _on_interrupteur_1_pressed() -> void:
 		return
 		
 	flash += 1
-	if Data.lumiere == false :
-		$ombre.visible = false;
-		Data.lumiere = true;
+	Data.lumiere = !Data.lumiere
+	
+	if Data.lumiere :
+		$ombre.visible = false
+		$aiguille_lesard.visible = false
 	else:
-		$ombre.visible = true;
-		Data.lumiere = false;
+		$ombre.visible = true
+		if Data.aiguille_lesard:
+			$aiguille_lesard.visible = true
 	
 	if Data.gm_en_vie == true:
 		match flash:
@@ -287,7 +318,6 @@ func _on_interrupteur_1_pressed() -> void:
 				# On attend la fin du texte OU le clic du joueur avant de tuer mamie
 				await get_tree().create_timer(2.0).timeout
 				mourir_mamie()
-				$horloge.visible = true
 
 # Horloge :
 func _on_horloge_pressed() -> void:
@@ -323,3 +353,24 @@ func _on_reception_pressed() -> void:
 func _on_ascenseur_pressed() -> void:
 	if not dialogue_actif:
 		get_tree().change_scene_to_file("res://Ascenseur_0.tscn")
+
+
+func _on_porte_dubois_0_ouverte_pressed() -> void:
+	if not dialogue_actif:
+		dialogue_actif = true
+		$musique_fin.play()
+		$porte_Dubois0_ouverte.visible = false
+		$porte_ouverte_fin.visible = true
+		await get_tree().create_timer(9.0).timeout
+		create_tween().tween_property($ecran_noir, "modulate:a", 1.0, 1.0)
+		$ecran1_fin.visible = true
+		await get_tree().create_timer(2.0).timeout
+		$ecran1_fin.visible = false
+		$ecran2_fin.visible = true
+		await get_tree().create_timer(10.0).timeout
+		$ecran2_fin.visible = false
+		$ecran3_fin.visible = true
+		await get_tree().create_timer(8.0).timeout
+		dialogue_actif = false
+		get_tree().change_scene_to_file("res://menu.tscn")
+		

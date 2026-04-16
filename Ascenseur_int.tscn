@@ -1,6 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://7678yem21g62"]
+[gd_scene load_steps=10 format=3 uid="uid://7678yem21g62"]
 
 [ext_resource type="Script" uid="uid://dlfj765kw7rqa" path="res://ascenseur_int.gd" id="1_thc0v"]
+[ext_resource type="Texture2D" uid="uid://bb217b3hum4h2" path="res://design/Objet/feuille_indice_final.png" id="2_y3ayg"]
+[ext_resource type="Texture2D" uid="uid://dfgi6cxwf0c7g" path="res://design/Objet/main_sang.png" id="3_aangv"]
+[ext_resource type="Texture2D" uid="uid://b3wfu1yokc1hs" path="res://design/Objet/feuille_indice_lezard.png" id="3_f20g2"]
+[ext_resource type="Texture2D" uid="uid://dl5qhn36sbeir" path="res://design/Objet/bouton_retour.png" id="4_f20g2"]
+[ext_resource type="Texture2D" uid="uid://covxlw045fbqx" path="res://design/Bouton/Lumiere_bouton.png" id="5_31w1c"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_31w1c"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5pjar"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wy2u1"]
+light_mode = 1
 
 [node name="Ascenseur_Int" type="Node2D"]
 script = ExtResource("1_thc0v")
@@ -14,31 +28,46 @@ offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
-color = Color(0.95514446, 0.78090864, 0.45545053, 1)
+color = Color(0.83586764, 0.58976096, 0.2845326, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 138.0
-offset_top = 245.00002
-offset_right = 393.0
-offset_bottom = 294.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(3, 3)
-text = "Clic clac !"
-metadata/_edit_use_anchors_ = true
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-1190.0001, -1128)
+scale = Vector2(6.5, 6.5)
 
-[node name="Button" type="Button" parent="."]
-offset_left = 148.0
-offset_top = 527.0
-offset_right = 268.0
-offset_bottom = 558.0
-text = "Sortir"
-metadata/_edit_use_anchors_ = true
+[node name="feuille_indice_final" type="Sprite2D" parent="Node2D"]
+material = SubResource("CanvasItemMaterial_31w1c")
+position = Vector2(259, 216)
+scale = Vector2(0.116, 0.116)
+texture = ExtResource("2_y3ayg")
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="feuille_indice_lesard" type="Sprite2D" parent="Node2D"]
+material = SubResource("CanvasItemMaterial_5pjar")
+position = Vector2(298.99997, 227)
+rotation = -0.20295762
+scale = Vector2(0.055955026, 0.056269888)
+texture = ExtResource("3_f20g2")
+
+[node name="main_sang" type="Sprite2D" parent="Node2D"]
+material = SubResource("CanvasItemMaterial_wy2u1")
+position = Vector2(285.99997, 253)
+rotation = -0.20295762
+scale = Vector2(0.055955026, 0.056269888)
+texture = ExtResource("3_aangv")
+
+[node name="bouton_retour" type="TextureButton" parent="."]
+offset_left = 74.00002
+offset_top = 513.0
+offset_right = 1282.0
+offset_bottom = 838.0
+scale = Vector2(0.21, 0.21)
+texture_normal = ExtResource("4_f20g2")
+
+[node name="PointLight2D" type="PointLight2D" parent="bouton_retour"]
+position = Vector2(604.76135, 142.85657)
+scale = Vector2(0.83231, 1.1688312)
+color = Color(1.0012194, 1.0012194, 1.0012194, 1)
+energy = 0.95
+texture = ExtResource("5_31w1c")
+
+[connection signal="pressed" from="bouton_retour" to="." method="_on_bouton_retour_pressed"]

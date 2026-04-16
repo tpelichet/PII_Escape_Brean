@@ -80,9 +80,20 @@ func _ready():
 		$ombre.visible = true;
 	else:
 		$ombre.visible = false;
+		
+	if (0.7*PI/6 < Data.angle_lesard) and (Data.angle_lesard < 1.3*PI/6) :
+		$glace.visible = false
+		Data.bloc_de_glace = false
+	else:
+		$glace.visible = true
+		Data.bloc_de_glace = true
+	
+	if Data.sac_hippopotame == true or Data.aiguille_hippopotame == true:
+		$aiguille_hippopotame.visible = false
 
-	if Data.etat_aiguille_hippopotame == ["horloge","poisson"]:
-		$receptionniste.visible = false
+# à modifier
+#	if Data.etat_aiguille_hippopotame == ["horloge","poisson"]:
+#		$receptionniste.visible = false
 		
 		
 # FONCTION DE GESTION DES MESSAGES :
@@ -241,3 +252,17 @@ func _on_pot_bonbon_pressed() -> void:
 func _on_porte_exterieur_fermee_pressed() -> void:
 	if not dialogue_actif:
 		charger_partition("direction_exterieur")
+
+
+func _on_aiguille_hippopotame_pressed() -> void:
+	if not dialogue_actif:
+		if not Data.bloc_de_glace:
+			$succes.play()
+			$aiguille_hippopotame.visible = false
+			Data.sac_hippopotame = true
+
+
+func _on_glace_pressed() -> void:
+	if not dialogue_actif:
+		$son_glace.play()
+		afficher_message("Vous : Cette fontaine est completement givree ! (S)")

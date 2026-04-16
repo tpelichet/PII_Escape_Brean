@@ -15,10 +15,53 @@ static var bonbon_fraise = 0
 static var gm_en_vie = true
 static var dialogue_gm_1 = false
 static var choix_Lisa = false
+static var porte_Dubois0_ouverte = false
 
 # Variables reception
 static var dialogue_recep_jour = false
 static var dialogue_recep_nuit = false
+static var bloc_de_glace = true
 
-# Horloge
-static var etat_aiguille_hippopotame = ["not_horloge","lesard"]
+# HORLOGE :
+static var decouverte_inventaire = false
+# Angles des aiguilles sur l'horloge :
+static var angle_mante = 0
+static var angle_hippopotame = PI/6
+static var angle_poisson = 2*PI/6
+static var angle_araignee = 3*PI/6
+static var angle_papillon = 11*PI/6
+static var angle_souris = 5*PI/6
+static var angle_creniere = 6*PI/6
+static var angle_chauve_souris = 7*PI/6
+static var angle_chat = 11.95*PI/6
+static var angle_hippocampe = 9*PI/6
+static var angle_lesard = 10*PI/6
+static var angle_lion = 11*PI/6
+# Aiguilles sur l'horloge :
+static var aiguille_mante = false
+static var aiguille_hippopotame = false
+static var aiguille_poisson = false
+static var aiguille_araignee = false
+static var aiguille_papillon = true
+static var aiguille_souris = false
+static var aiguille_creniere = false
+static var aiguille_chauve_souris = false
+static var aiguille_chat = true
+static var aiguille_hippocampe = false
+static var aiguille_lesard = false
+static var aiguille_lion = false
+# Aiguilles dans le sac :
+static var sac_mante = false
+static var sac_hippopotame = false
+static var sac_poisson = false
+static var sac_araignee = false
+static var sac_papillon = false
+static var sac_souris = false
+static var sac_creniere = false
+static var sac_chauve_souris = false
+static var sac_chat = false
+static var sac_hippocampe = false
+static var sac_lesard = false
+static var sac_lion = false
+
+static var aiguille_selectionnee = false

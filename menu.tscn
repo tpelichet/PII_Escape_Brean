@@ -1,21 +1,14 @@
-[gd_scene load_steps=5 format=3 uid="uid://cwsak7qik1qhi"]
+[gd_scene load_steps=10 format=3 uid="uid://cwsak7qik1qhi"]
 
-[ext_resource type="Texture2D" uid="uid://b13j5w38c2ylp" path="res://design/Elements/Salle/Jouer.jpg" id="1_lti8b"]
 [ext_resource type="Script" uid="uid://dfkialcp5a57k" path="res://menu.gd" id="1_ouk20"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mae5d"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hy44"]
-bg_color = Color(0.79, 0.79, 0.79, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
+[ext_resource type="Texture2D" uid="uid://c3xsqgu5tyg5p" path="res://design/Salle/fond_acceuil.png" id="3_4hy44"]
+[ext_resource type="AudioStream" uid="uid://coghi3abgsd0p" path="res://son/musique_accueil.mp3" id="3_mae5d"]
+[ext_resource type="Script" uid="uid://dm6qsigxmy3nx" path="res://trou_noir.gd" id="4_4hy44"]
+[ext_resource type="Texture2D" uid="uid://cr1of80qpf02l" path="res://design/Objet/jouer.png" id="5_l48gv"]
+[ext_resource type="Texture2D" uid="uid://cmmm5wac4kmf8" path="res://design/Objet/Horloge/Aiguilles/aig_chat.png" id="5_nrnbx"]
+[ext_resource type="Script" uid="uid://b6e0k818q6qy8" path="res://jouer.gd" id="6_ecwwl"]
+[ext_resource type="Script" uid="uid://dp8blldweeihg" path="res://menu_aiguille_chat.gd" id="6_iqepy"]
+[ext_resource type="Texture2D" uid="uid://6sd5pdo6iudq" path="res://design/Objet/quitter.png" id="7_ecwwl"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -27,48 +20,84 @@ grow_vertical = 2
 script = ExtResource("1_ouk20")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-expand_mode = 1
-stretch_mode = 6
+color = Color(0, 0.03137255, 0.07450981, 1)
 
-[node name="ColorRect" type="ColorRect" parent="TextureRect"]
+[node name="Musique_accueil" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_mae5d")
+autoplay = true
+
+[node name="trou_noir" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 33.0
+offset_right = 916.0
+offset_bottom = 614.0
+scale = Vector2(2.5, 2.5)
+pivot_offset = Vector2(302, 287)
+texture_normal = ExtResource("3_4hy44")
+script = ExtResource("4_4hy44")
+
+[node name="menu_aiguille_chat" type="Sprite2D" parent="."]
+position = Vector2(603, 324)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_nrnbx")
+offset = Vector2(2, -256)
+script = ExtResource("6_iqepy")
+
+[node name="jouer" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 371.99997
+offset_top = 84.999985
+offset_right = 998.0
+offset_bottom = 666.0
+scale = Vector2(0.4, 0.4)
+pivot_offset = Vector2(232.62524, 240.75018)
+texture_normal = ExtResource("5_l48gv")
+script = ExtResource("6_ecwwl")
+
+[node name="quitter" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 697.0
+offset_top = -138.0
+offset_right = 1560.0
+offset_bottom = 443.0
+scale = Vector2(0.3, 0.3)
+pivot_offset = Vector2(232.62524, 240.75018)
+texture_normal = ExtResource("7_ecwwl")
+
+[node name="ecran_noir" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 5.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="TextureRect"]
-position = Vector2(1008.00006, 149.00002)
-scale = Vector2(0.29387766, 0.30306122)
-texture = ExtResource("1_lti8b")
-
-[node name="Button" type="Button" parent="TextureRect"]
-custom_minimum_size = Vector2(180, 80)
+[node name="ecran_blanc" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -90.0
-offset_top = -40.0
-offset_right = 90.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_mae5d")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_4hy44")
-text = "JOUER"
-flat = true
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[connection signal="pressed" from="TextureRect/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="jouer" to="." method="_on_jouer_pressed"]
+[connection signal="pressed" from="quitter" to="." method="_on_quitter_pressed"]

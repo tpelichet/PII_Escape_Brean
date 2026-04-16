@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://kt5pvx7pa4j"]
+[gd_scene load_steps=26 format=3 uid="uid://kt5pvx7pa4j"]
 
 [ext_resource type="Script" uid="uid://cwtfvfe68ehah" path="res://Ascenseur_0.gd" id="1_s70sr"]
 [ext_resource type="Texture2D" uid="uid://db4ye3fg0dkqw" path="res://design/Salle/Ascenseur_0.png" id="2_6v54d"]
@@ -8,14 +8,28 @@
 [ext_resource type="Texture2D" uid="uid://b20slon1ncggc" path="res://design/Objet/ascenseur_int.png" id="5_wbarg"]
 [ext_resource type="Texture2D" uid="uid://b5b288lvg3hsr" path="res://design/Objet/bouton_ascenseur_appele.png" id="6_wpln8"]
 [ext_resource type="Texture2D" uid="uid://babysac8cqhd0" path="res://design/Objet/ecran_attente_ascenseur_1.png" id="7_wbarg"]
+[ext_resource type="Texture2D" uid="uid://bb217b3hum4h2" path="res://design/Objet/feuille_indice_final.png" id="8_3rpgg"]
 [ext_resource type="Texture2D" uid="uid://l3auhntum0gk" path="res://design/Objet/ecran_attente_ascenseur_2.png" id="8_qa42d"]
 [ext_resource type="Texture2D" uid="uid://dliy4371xu11o" path="res://design/Objet/ecran_attente_ascenseur_3.png" id="9_4ricr"]
+[ext_resource type="Texture2D" uid="uid://dfgi6cxwf0c7g" path="res://design/Objet/main_sang.png" id="9_b4dew"]
+[ext_resource type="Texture2D" uid="uid://b3wfu1yokc1hs" path="res://design/Objet/feuille_indice_lezard.png" id="9_gt2ks"]
 [ext_resource type="Texture2D" uid="uid://bacjys3u480ft" path="res://design/Objet/tableau_lesard.png" id="10_wpln8"]
+[ext_resource type="Texture2D" uid="uid://bugju5ht37chc" path="res://design/Objet/Horloge/Aiguilles/aig_lesard.png" id="12_qa42d"]
+[ext_resource type="AudioStream" uid="uid://crt102vlc37bk" path="res://son/succes.mp3" id="13_4ricr"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qa42d"]
 light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wbarg"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b4dew"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gt2ks"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2uuf2"]
 light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4ricr"]
@@ -25,6 +39,9 @@ light_mode = 1
 light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wpln8"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3rpgg"]
 light_mode = 1
 
 [node name="Ascenseur_0" type="Node2D"]
@@ -76,6 +93,29 @@ offset_bottom = 687.0
 scale = Vector2(0.13, 0.13)
 texture_normal = ExtResource("6_wpln8")
 
+[node name="feuille_indice_final" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_b4dew")
+position = Vector2(259, 216)
+scale = Vector2(0.116, 0.116)
+texture = ExtResource("8_3rpgg")
+
+[node name="feuille_indice_lesard" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_gt2ks")
+position = Vector2(298.99997, 227)
+rotation = -0.20295762
+scale = Vector2(0.055955026, 0.056269888)
+texture = ExtResource("9_gt2ks")
+
+[node name="main_sang" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_2uuf2")
+position = Vector2(285.99997, 253)
+rotation = -0.20295762
+scale = Vector2(0.055955026, 0.056269888)
+texture = ExtResource("9_b4dew")
+
 [node name="ecran_attente_ascenseur_1" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_qa42d")
 position = Vector2(260.00003, 84.00002)
@@ -105,7 +145,21 @@ texture = ExtResource("10_wpln8")
 visible = false
 color = Color(0.09952506, 0.39140186, 0.42707708, 1)
 
+[node name="aiguille_lesard" type="TextureButton" parent="."]
+material = SubResource("CanvasItemMaterial_3rpgg")
+offset_left = 1053.0
+offset_top = 236.99998
+offset_right = 1206.0
+offset_bottom = 929.0
+rotation = 4.0652704
+scale = Vector2(0.07, 0.07)
+texture_normal = ExtResource("12_qa42d")
+
+[node name="succes" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_4ricr")
+
 [connection signal="pressed" from="salle_attente" to="." method="_on_salle_attente_pressed"]
 [connection signal="pressed" from="salle_attente" to="." method="_on_reception_pressed"]
 [connection signal="pressed" from="ascenseur_int" to="." method="_on_ascenseur_int_pressed"]
 [connection signal="pressed" from="bouton_ascenseur" to="." method="_on_bouton_ascenseur_pressed"]
+[connection signal="pressed" from="aiguille_lesard" to="." method="_on_aiguille_lesard_pressed"]
