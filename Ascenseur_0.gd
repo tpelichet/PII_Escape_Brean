@@ -3,7 +3,6 @@ extends Node2D
 # VARIABLES DE LA SALLE : 
 var ascenseur_ouvert = false
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	ascenseur_ouvert = false
 	$ascenseur_int.visible = false
@@ -23,10 +22,7 @@ func _ready():
 		$aiguille_lesard.visible = false
 		$ombre.visible = false
 
-func _on_salle_attente_pressed() -> void:
-	get_tree().change_scene_to_file("res://Salle_Attente.tscn")
-	
-
+# Ouverture de l'ascenseur :
 func _on_bouton_ascenseur_pressed() -> void:
 	$bouton_ascenseur_appele.visible = true
 	$ecran_attente_ascenseur_1.visible = true
@@ -53,13 +49,15 @@ func _on_bouton_ascenseur_pressed() -> void:
 	$feuille_indice_lesard.visible = false
 	$main_sang.visible = false
 	ascenseur_ouvert = false
-	
-	
-func _on_ascenseur_int_pressed() -> void:
-	if ascenseur_ouvert == true:
-		get_tree().change_scene_to_file("res://Ascenseur_int.tscn")
 
 func _on_aiguille_lesard_pressed() -> void:
 	$succes.play()
 	$aiguille_lesard.visible = false
 	Data.sac_lesard = true
+	
+func _on_ascenseur_int_pressed() -> void:
+	if ascenseur_ouvert == true:
+		get_tree().change_scene_to_file("res://Ascenseur_int.tscn")
+		
+func _on_salle_attente_pressed() -> void:
+	get_tree().change_scene_to_file("res://Salle_Attente.tscn")

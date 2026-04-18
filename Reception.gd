@@ -1,17 +1,15 @@
 extends Node2D
 
-# VARIABLES RENITIALISEES : 
+# VARIABLES RENITIALISEES ET ACCESSIBLE : 
 var dialogue_actif = false 
 var mon_tween : Tween 
 var choix = false
-
-# VARIABLES DE GESTION DES PARTITIONS :
+# Gestion des partitions :
 var partition = []
 var etape_actuelle = 0
 var nom_du_choix = "" 
 
-
-# SCENARIO DE LA SCENE :
+# SCENARIO/DIALOGUES DE LA SCENE :
 var scenarios = {
 	"discuter_receptionniste": [
 		{"type": "message", "quoi": "Receptionniste : Coucou Ben ! Comment puis-je t'aider ? (S)"},
@@ -19,7 +17,7 @@ var scenarios = {
 	],
 	"choix_bonbon": [
 		{"type": "message", "quoi": "Receptionniste : Tu es deja venu m'en demander un il y a 5 min ! (S)"},
-		{"type": "message", "quoi": "Receptionniste : Qu'est-ce que je vais dire aux autres enfants si tu finis tout le pot ? (S)"},
+		{"type": "message", "quoi": "Receptionniste : Qu'est-ce que je vais dire a Presto, Quotidien et Max si tu finis le pot ? (S)"},
 		{"type": "message", "quoi": "Receptionniste : Tes parents devraient bientot sortir du bureau de M. Dubois. (S)"}
 	],
 	"choix_Lisa": [
@@ -28,8 +26,9 @@ var scenarios = {
 		{"type": "message", "quoi": "Receptionniste : Mais tu sais, ta soeur est impressionante ! Une creativite hors du commun ! (S)"},
 		{"type": "message", "quoi": "Receptionniste : Il parait qu'elle tient un journal intime et que les secrets qu'il renferme sont si grand qu'elle l'a scelle d'un code. (S)"},
 		{"type": "message", "quoi": "Receptionniste : Les jeunes de nos jours sont vraiment surprenant ! (S)"},
+		{"type": "message", "quoi": "Receptionniste : D'ailleur, depuis qu'ils ont decouvert cette peinture qui brille dans le noir, ils en mettent partout ! Une véritable galere pour l'equipe des nettoyeurs .. (S)"},
 		{"type": "message", "quoi": "Receptionniste : Tu as vu l'horloge dans la salle d'attente ? (S)"},
-		{"type": "choix_double", "nom":"choix_discussion_horloge", "quoi": "L'horloge sans aiguille ? (A) --- J'aimerais bien mais je suis bien trop petit pour l'atteindre. (Z)"}
+		{"type": "choix_double", "nom":"choix_discussion_horloge", "quoi": "L'horloge avec juste 2 aiguilles ? (A) --- J'aimerais bien mais je suis bien trop petit pour l'atteindre. (Z)"}
 	],
 	"choix_heure": [
 		{"type": "message", "quoi": "Receptionniste : Tu es bien curieux ! (S)"},
@@ -39,8 +38,16 @@ var scenarios = {
 	],
 	"choix_sans_aiguille": [
 		{"type": "message", "quoi": "Receptionniste : Exactement ! Encore un coup des gosses ! (S)"},
-		{"type": "message", "quoi": "Receptionniste : C'est Lisa qui a creee cette merveille ! Un veritable bijou mecanique ! (S)"},
-		{"type": "message", "quoi": "Receptionniste : Enfin, sans les aiguilles et l'accelerateur, ca devient une simple boite a musique ! (S)"},
+		{"type": "message", "quoi": "Receptionniste : De base, l'horloge a ete creee avec 4 aiguilles ! Une pour les secondes, une pour les minutes, une pour les heures, .. (S)"},
+		{"type": "message", "quoi": "Receptionniste : .. et une pour les jours ! (S)"},
+		{"type": "message", "quoi": "Receptionniste : Bon, cette dernière fonctionne bizarrement. Apres le 12eme jour du mois, elle reste bloquee jusqu'au mois suivant. (S)"},
+		{"type": "message", "quoi": "Receptionniste : Je ne sais pas si tu as fait attention, mais ces aiguilles ont justement quelque chose de special. (S)"},
+		{"type": "message", "quoi": "Receptionniste : Leur design n'a pas ete fait au hasard, comme si elles incarnaient .. (S)"},
+		{"type": "message", "quoi": "Receptionniste : .. des animaux. (S)"},
+		{"type": "message", "quoi": "Receptionniste : En tout cas, tu peux etre fier de Lisa. (S)"},
+		{"type": "message", "quoi": "Receptionniste : C'est elle qui a creee cette merveille ! Un veritable bijou mecanique ! (S)"},
+		{"type": "message", "quoi": "Receptionniste : Enfin, si tu enleves les aiguilles et l'accelerateur, ca devient .. (S)"},
+		{"type": "message", "quoi": "Receptionniste : .. une simple boite a musique ! (S)"},
 		{"type": "message", "quoi": "Receptionniste : Si j'attrappe ces petits chenapans .. (S)"}
 	],
 	"choix_trop_petit": [
@@ -50,9 +57,9 @@ var scenarios = {
 	"discuter_receptionniste_nuit": [
 		{"type": "message", "quoi": "Receptionniste : Qui a encore eteind la lumiere ? (S)"},
 		{"type": "message", "quoi": "Receptionniste : Les salles gosses ! (S)"},
-		{"type": "message", "quoi": "Receptionniste : La semaine derniere, on a encore du sortir trois cadavre d'octogenaires ! Crise cardiaque suite aux multiples flashs lumineux .. (S)"},
-		{"type": "message", "quoi": "Receptionniste : Si j'en prend un sur le fait, ca va saigner ! (S)"},
-		{"type": "message", "quoi": "Receptionniste : Aussi, quelle idee de mettre deux interrupteurs pour l'ensemble de l'hopital ? (S)"},
+		{"type": "message", "quoi": "Receptionniste : La semaine derniere, on a encore du sortir trois cadavres d'octogenaires ! Crise cardiaque suite aux multiples flashs lumineux .. (S)"},
+		{"type": "message", "quoi": "Receptionniste : Si j'en vois un jouer avec la lumiere, ca va saigner ! (S)"},
+		{"type": "message", "quoi": "Receptionniste : Aussi, quelle idee de mettre seulement deux interrupteurs pour l'ensemble de l'hopital ? (S)"},
 		{"type": "message", "quoi": "Receptionniste : Sans parler des circuits electriques ! Cette petite fontaine disfonctionne completement ces derniers temps. Un petit coup de chaud ne lui ferait pas de mal. (S)"}
 	],
 	"discuter_receptionniste_bis": [
@@ -67,19 +74,19 @@ var scenarios = {
 	]
 }
 
-# chemins pour simplifier l'accès aux dialogues :
 @onready var label_dialogue = $CanvasLayer/PanelContainer/MarginContainer/Ligne/Discussion
 @onready var boite_dialogue = $CanvasLayer
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	boite_dialogue.visible = false
 	$porte_exterieur_ouverte.visible = false
 	
 	if Data.lumiere == false:
-		$ombre.visible = true;
+		$ombre.visible = true
+		$indice_Dora.visible = true
 	else:
-		$ombre.visible = false;
+		$ombre.visible = false
+		$indice_Dora.visible = false
 		
 	if (0.7*PI/6 < Data.angle_lesard) and (Data.angle_lesard < 1.3*PI/6) :
 		$glace.visible = false
@@ -91,32 +98,22 @@ func _ready():
 	if Data.sac_hippopotame == true or Data.aiguille_hippopotame == true:
 		$aiguille_hippopotame.visible = false
 
-# à modifier
-#	if Data.etat_aiguille_hippopotame == ["horloge","poisson"]:
-#		$receptionniste.visible = false
-		
-		
-# FONCTION DE GESTION DES MESSAGES :
+# FONCTIONS DE GESTION DES MESSAGES :
 func afficher_message(le_texte: String):
 	dialogue_actif = true
 	boite_dialogue.visible = true
-	
+	var texte_style = le_texte
 	var vert_fonce = "[color=61d900]"
 	var jaune = "[color=ffe600]"
 	var fin_couleur = "[/color]"
 
-	# On remplace chaque touche l'une après l'autre
-	var texte_style = le_texte
 	texte_style = texte_style.replace("Receptionniste :", vert_fonce + "Receptionniste :" + fin_couleur)
 	texte_style = texte_style.replace("(S)", jaune  + "(S)" + fin_couleur)
 	texte_style = texte_style.replace("(A)", jaune  + "(A)" + fin_couleur)
 	texte_style = texte_style.replace("(Z)", jaune + "(Z)" + fin_couleur)
 	texte_style = texte_style.replace("(E)", jaune  + "(E)" + fin_couleur)
 	
-	# On applique le texte stylisé
 	label_dialogue.text = texte_style
-	
-	# On réinitialise l'affichage des caractères
 	label_dialogue.visible_characters = 0
 	
 	if mon_tween:
@@ -124,8 +121,6 @@ func afficher_message(le_texte: String):
 	
 	mon_tween = create_tween()
 	var duree = le_texte.length() * 0.02
-	
-	# On vise le nombre total de caractères REELS (sans les balises)
 	var total = label_dialogue.get_total_character_count()
 	mon_tween.tween_property(label_dialogue, "visible_characters", total, duree)
 
@@ -138,7 +133,6 @@ func fermer_tout_dialogue():
 	nom_du_choix = ""
 
 # FONCTION DE GESTION DES PARTITIONS :
-# Petite fonction utilitaire pour changer de partition proprement
 func charger_partition(nom: String):
 	partition = scenarios[nom]
 	etape_actuelle = 0
@@ -153,10 +147,11 @@ func lire_etape():
 	var etape = partition[etape_actuelle]
 	
 	match etape["type"]:
+		
 		"message":
 			choix = false 
 			afficher_message(etape["quoi"])
-
+			
 		"action":
 			match etape["nom"]:
 				"ouvrir_porte":
@@ -196,33 +191,24 @@ func _input(event):
 	if choix:
 		var partition_nommee = ""
 		
-		# Gestion de A :
 		if event is InputEventKey and event.keycode == KEY_A:
 			match nom_du_choix:
 				"choix_discussion_receptionniste": partition_nommee = "choix_bonbon"
 				"choix_discussion_horloge": partition_nommee = "choix_sans_aiguille"
 		
-		# Gestion de Z :
 		elif event is InputEventKey and event.keycode == KEY_Z:
 			match nom_du_choix:
 				"choix_discussion_receptionniste": partition_nommee = "choix_Lisa"
 				"choix_discussion_horloge": partition_nommee = "choix_trop_petit"
 		
-		# Gestion de E :
 		elif event is InputEventKey and event.keycode == KEY_E:
 			match nom_du_choix:
 				"choix_discussion_receptionniste": partition_nommee = "choix_heure"
 
-		# Charger la partition :
 		if partition_nommee != "":
 			charger_partition(partition_nommee)
 			
-			
 # GESTION DES SCENES : 
-func _on_salle_attente_pressed() -> void:
-	if not dialogue_actif:
-		get_tree().change_scene_to_file("res://Salle_Attente.tscn")
-
 func _on_receptionniste_pressed() -> void:
 	if not dialogue_actif:
 		if Data.lumiere :
@@ -232,18 +218,14 @@ func _on_receptionniste_pressed() -> void:
 			else:
 				charger_partition("discuter_receptionniste_bis")
 		else:
-			if not Data.dialogue_recep_nuit:
-				charger_partition("discuter_receptionniste_nuit")
-				Data.dialogue_recep_nuit = true
-			else:
-				charger_partition("discuter_receptionniste_bis")
+			charger_partition("discuter_receptionniste_nuit")
 
 func _on_tel_pressed() -> void:
 	if not dialogue_actif:
 		$sonnerie.play()
 
 func _on_pot_vide_pressed() -> void:
-	pass # Replace with function body.
+	pass 
 
 func _on_pot_bonbon_pressed() -> void:
 	if not dialogue_actif:
@@ -253,7 +235,6 @@ func _on_porte_exterieur_fermee_pressed() -> void:
 	if not dialogue_actif:
 		charger_partition("direction_exterieur")
 
-
 func _on_aiguille_hippopotame_pressed() -> void:
 	if not dialogue_actif:
 		if not Data.bloc_de_glace:
@@ -261,8 +242,11 @@ func _on_aiguille_hippopotame_pressed() -> void:
 			$aiguille_hippopotame.visible = false
 			Data.sac_hippopotame = true
 
-
 func _on_glace_pressed() -> void:
 	if not dialogue_actif:
 		$son_glace.play()
 		afficher_message("Vous : Cette fontaine est completement givree ! (S)")
+
+func _on_salle_attente_pressed() -> void:
+	if not dialogue_actif:
+		get_tree().change_scene_to_file("res://Salle_Attente.tscn")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://bipou0j51djkl"]
+[gd_scene load_steps=60 format=3 uid="uid://bipou0j51djkl"]
 
 [ext_resource type="Script" uid="uid://dnl3i8jrwd0mu" path="res://Horloge.gd" id="1_1apxb"]
 [ext_resource type="Texture2D" uid="uid://df5xxg61qnx3h" path="res://design/Objet/Horloge/horloge_fond.png" id="2_1apxb"]
@@ -46,6 +46,10 @@
 [ext_resource type="Shader" uid="uid://cbkuqfqc50cs7" path="res://aiguille_selectionnee.gdshader" id="37_dosxr"]
 [ext_resource type="AudioStream" uid="uid://1vyxuofnet6t" path="res://son/echec.mp3" id="41_31rni"]
 [ext_resource type="AudioStream" uid="uid://cyxtfk4etath2" path="res://son/porte_ouverte.mp3" id="42_qbmvm"]
+[ext_resource type="Texture2D" uid="uid://x2703nk7p8w0" path="res://design/Objet/indice_par.png" id="47_r2fdc"]
+[ext_resource type="Texture2D" uid="uid://djp5chyajp0hy" path="res://design/Objet/indice_ligne.png" id="48_felw5"]
+[ext_resource type="Texture2D" uid="uid://brpk1obve2y6t" path="res://design/Objet/indice_delimitation.png" id="49_1tx2s"]
+[ext_resource type="Texture2D" uid="uid://b0b44grpwehed" path="res://design/Objet/indice_moi.png" id="50_2li01"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xdrt0"]
 shader = ExtResource("37_dosxr")
@@ -69,6 +73,9 @@ shader_parameter/vitesse = 3.0
 shader_parameter/intensite = 1.2
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fa8lb"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ava7s"]
 light_mode = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6k62n"]
@@ -365,6 +372,35 @@ stream = ExtResource("42_qbmvm")
 
 [node name="centre_horloge" type="Marker2D" parent="."]
 position = Vector2(817, 324)
+
+[node name="indice_par" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_ava7s")
+position = Vector2(790, 475)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("47_r2fdc")
+
+[node name="indice_ligne" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_ava7s")
+position = Vector2(905, 67)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("48_felw5")
+
+[node name="indice_delimitation" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_ava7s")
+position = Vector2(660, 475.9999)
+rotation = -0.5167262
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("49_1tx2s")
+
+[node name="indice_moi" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_ava7s")
+position = Vector2(994, 324)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("50_2li01")
 
 [node name="aiguille_hippopotame" type="TextureButton" parent="." groups=["aiguilles"]]
 material = SubResource("ShaderMaterial_6k62n")

@@ -5,16 +5,15 @@ var flash = 0
 var dialogue_actif = false 
 var mon_tween : Tween 
 var choix = false
-
-# VARIABLES DE GESTION DES PARTITIONS :
+# Gestion des partitions :
 var partition = []
 var etape_actuelle = 0
 var nom_du_choix = "" 
 
-# SCENARIO DE LA SCENE :
+# SCENARIO/DIALOGUE DE LA SCENE :
 var scenarios = {
 	"discuter_gm": [
-		{"type": "message", "quoi": "Mamie : J’espere que l’operation de Lisa s’est bien passee. Ca m’inquiete que tes parents ne soient toujours pas ressortis. (S)"},
+		{"type": "message", "quoi": "Mamie : J’espere que l’operation de Lisa s’est bien passee. Ca m’inquiete que tes parents ne soient toujours pas sortis. (S)"},
 		{"type": "message", "quoi": "Mamie : Pauvre petit lapin ... le temps doit te sembler bien long. (S)"},
 		{"type": "message", "quoi": "Mamie : Attend ! J'ai peut etre quelque chose pour toi. (S)"},
 		{"type": "message", "quoi": "Mamie : Ah ! Voila ! (S)"},
@@ -23,19 +22,21 @@ var scenarios = {
 	],
 	"discuter_gm_bis": [
 		{"type": "message", "quoi": "Mamie : Cette horloge t'intrigue ? (S)"},
-		{"type": "message", "quoi": "Mamie : Tu sais petit, le temps est un concept bien subjectif. (S)"},
+		{"type": "message", "quoi": "Mamie : Tu sais petit, 2 fois par jour, l'aiguille des minutes et celle des heures s'allignent parfaitement sur un des 12 numeros. (S)"},
+		{"type": "message", "quoi": "Mamie : Cette precision millimetrique m'emerveille ! Le temps est un concept bien subjectif. (S)"},
 		{"type": "message", "quoi": "Mamie : A ton age, on s'agace vite et on s'emerveille de tout. N'importe quel cretin peut trouver de quoi occuper sa petite cervelle. (S)"},
-		{"type": "message", "quoi": "Mamie : Mais plus tu vielli, plus tu dois user de creativite pour te sentir exister. Pour trouver le sens face a cette grande mascarade. (S)"},
+		{"type": "message", "quoi": "Mamie : Mais plus tu viellis, plus tu dois user de creativite pour te sentir exister. Pour trouver le sens face a cette grande mascarade. (S)"},
 		{"type": "message", "quoi": "Mamie : Et je sais de quoi je parle ! Du haut de mes 156 ans, j'en ai vu des vertes et des pas mures. (S)"},
 		{"type": "message", "quoi": "Mamie : Par exemple, la naissance de ton pere quand j'avais 17 ans a failli m'achever. (S)"},
-		{"type": "message", "quoi": "Mamie : Bon tu te fiches mon histoire. De toute maniere je te l'ai deja racconter trop de fois. Je crois quoi que je commence a radoter. J'espere ne pas finir comme ton pere. Son cas m'attriste profondement. (S)"}
+		{"type": "message", "quoi": "Mamie : Bon tu te fiches de mon histoire. De toute maniere je te l'ai deja racconte trop de fois. Je crois quoi que je commence a radoter. J'espere ne pas finir comme ton pere. Son cas m'attriste profondement. (S)"}
 	],
 	"choix_bonbon_oui": [
 		{"type": "message", "quoi": "Mamie : Tu veux quel parfum ? (S)"},
 		{"type": "choix_triple", "nom": "choix_bonbon_parfum", "quoi": "Menthe (A) ----- Caramel (Z) ----- Pomme (E)"}
 	],
 	"choix_bonbon_non": [
-		{"type": "message", "quoi": "Mamie : Oui bien sur ! Ne traîne pas trop par contre, je ne veux pas te chercher dans tout l’hopital comme la dernière fois ! (S)"}
+		{"type": "message", "quoi": "Mamie : Oui bien sur ! Mais ne traîne pas trop. Je ne veux pas te chercher dans tout l’hopital comme la derniere fois ! (S)"},
+		{"type": "message", "quoi": "Mamie : Et fais bien attention aux animaux. Ils se cachent partout ! (S)"}
 	],
 	"choix_porte": [
 		{"type": "choix_double", "nom": "choix_ecouter_toquer", "quoi": "Ecouter (A) --------- Toquer (Z)"}
@@ -73,11 +74,9 @@ var scenarios = {
 	]
 }
 
-# chemins pour simplifier l'accès aux dialogues :
 @onready var label_dialogue = $CanvasLayer/PanelContainer/MarginContainer/Ligne/Discussion
 @onready var boite_dialogue = $CanvasLayer
 
-# OBJETS VISIBLES RETABLIS :
 func _ready():
 	boite_dialogue.visible = false
 	$porte_ouverte.visible = false
@@ -109,7 +108,7 @@ func _ready():
 	else:
 		$gm_normal.visible = true
 	
-	if (-0.3*PI/6 < Data.angle_lesard) and (Data.angle_lesard < 0.3*PI/6) and (6.7*PI/6 < Data.angle_papillon) and (Data.angle_papillon < 7.3*PI/6) and (8.7*PI/6 < Data.angle_chat) and (Data.angle_chat < 9.3*PI/6) and (1.7*PI/6 < Data.angle_hippopotame) and (Data.angle_hippopotame < 2.3*PI/6):
+	if (-0.3*PI/6 < Data.angle_lesard) and (Data.angle_lesard < 0.3*PI/6) and (6.7*PI/6 < Data.angle_papillon) and (Data.angle_papillon < 7.3*PI/6) and (8.7*PI/6 < Data.angle_chat) and (Data.angle_chat < 9.5*PI/6) and (1.7*PI/6 < Data.angle_hippopotame) and (Data.angle_hippopotame < 2.3*PI/6):
 		Data.porte_Dubois0_ouverte = true
 		$porte_Dubois.visible = false
 		$porte_Dubois0_ouverte.visible = true
@@ -129,7 +128,6 @@ func afficher_message(le_texte: String):
 	var jaune = "[color=ffe600]"
 	var fin_couleur = "[/color]"
 
-	# On remplace chaque touche l'une après l'autre
 	var texte_style = le_texte
 	texte_style = texte_style.replace("Mamie :", orange  + "Mamie :" + fin_couleur)
 	texte_style = texte_style.replace("Docteur :", bleu  + "Docteur :" + fin_couleur)
@@ -139,10 +137,7 @@ func afficher_message(le_texte: String):
 	texte_style = texte_style.replace("(Z)", jaune + "(Z)" + fin_couleur)
 	texte_style = texte_style.replace("(E)", jaune  + "(E)" + fin_couleur)
 	
-	# On applique le texte stylisé
 	label_dialogue.text = texte_style
-	
-	# On réinitialise l'affichage des caractères
 	label_dialogue.visible_characters = 0
 	
 	if mon_tween:
@@ -150,8 +145,6 @@ func afficher_message(le_texte: String):
 	
 	mon_tween = create_tween()
 	var duree = le_texte.length() * 0.02
-	
-	# On vise le nombre total de caractères REELS (sans les balises)
 	var total = label_dialogue.get_total_character_count()
 	mon_tween.tween_property(label_dialogue, "visible_characters", total, duree)
 
@@ -164,7 +157,6 @@ func fermer_tout_dialogue():
 	nom_du_choix = ""
 
 # FONCTION DE GESTION DES PARTITIONS :
-# Petite fonction utilitaire pour changer de partition proprement
 func charger_partition(nom: String):
 	partition = scenarios[nom]
 	etape_actuelle = 0
@@ -179,6 +171,7 @@ func lire_etape():
 	var etape = partition[etape_actuelle]
 	
 	match etape["type"]:
+		
 		"message":
 			choix = false 
 			afficher_message(etape["quoi"])
@@ -232,7 +225,6 @@ func _input(event):
 	if choix:
 		var partition_nommee = ""
 		
-		# Gestion de A :
 		if event is InputEventKey and event.keycode == KEY_A:
 			match nom_du_choix:
 				"choix_bonbon": partition_nommee = "choix_bonbon_oui"
@@ -240,13 +232,14 @@ func _input(event):
 					if not Data.gm_en_vie:
 						Data.choix_Lisa = true
 					partition_nommee = "ecouter_gm_vie" if Data.gm_en_vie else "ecouter_gm_morte"
-				"choix_parents_lisa": partition_nommee = "choix_Parents"
+				"choix_parents_lisa": 
+					partition_nommee = "choix_Parents"
+					Data.choix_Lisa = true
 				"choix_bonbon_parfum": 
 					Data.bonbon_menthe +=1
 					$succes.play()
 					fermer_tout_dialogue()
 		
-		# Gestion de Z :
 		elif event is InputEventKey and event.keycode == KEY_Z:
 			match nom_du_choix:
 				"choix_bonbon": partition_nommee = "choix_bonbon_non"
@@ -259,7 +252,6 @@ func _input(event):
 					Data.choix_Lisa = true
 					partition_nommee = "choix_Lisa"
 		
-		# Gestion de E :
 		elif event is InputEventKey and event.keycode == KEY_E:
 			match nom_du_choix:
 				"choix_bonbon_parfum":
@@ -267,7 +259,6 @@ func _input(event):
 					$succes.play()
 					fermer_tout_dialogue()
 
-		# Charger la partition :
 		if partition_nommee != "":
 			charger_partition(partition_nommee)
 
@@ -314,8 +305,6 @@ func _on_interrupteur_1_pressed() -> void:
 				$gm_peur.visible = false
 				$gm_morte.visible = true
 				afficher_message("Mamie : Argh...")
-				
-				# On attend la fin du texte OU le clic du joueur avant de tuer mamie
 				await get_tree().create_timer(2.0).timeout
 				mourir_mamie()
 
@@ -330,7 +319,7 @@ func _on_horloge_pressed() -> void:
 # Porte M. Dubois :
 func _on_porte_dubois_pressed() -> void:
 	if not dialogue_actif:
-		if not Data.choix_Lisa:
+		if not Data.choix_Lisa: 
 			charger_partition("choix_porte")
 		else:
 			charger_partition("choix_porte_fermee")
@@ -354,7 +343,7 @@ func _on_ascenseur_pressed() -> void:
 	if not dialogue_actif:
 		get_tree().change_scene_to_file("res://Ascenseur_0.tscn")
 
-
+# FIN DU JEU :
 func _on_porte_dubois_0_ouverte_pressed() -> void:
 	if not dialogue_actif:
 		dialogue_actif = true

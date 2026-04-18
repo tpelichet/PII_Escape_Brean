@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://7678yem21g62"]
 
 [ext_resource type="Script" uid="uid://dlfj765kw7rqa" path="res://ascenseur_int.gd" id="1_thc0v"]
-[ext_resource type="Texture2D" uid="uid://bb217b3hum4h2" path="res://design/Objet/feuille_indice_final.png" id="2_y3ayg"]
+[ext_resource type="Texture2D" uid="uid://4ob0ehkujod7" path="res://design/Objet/feuille_indice_final.png" id="2_y3ayg"]
 [ext_resource type="Texture2D" uid="uid://dfgi6cxwf0c7g" path="res://design/Objet/main_sang.png" id="3_aangv"]
 [ext_resource type="Texture2D" uid="uid://b3wfu1yokc1hs" path="res://design/Objet/feuille_indice_lezard.png" id="3_f20g2"]
 [ext_resource type="Texture2D" uid="uid://dl5qhn36sbeir" path="res://design/Objet/bouton_retour.png" id="4_f20g2"]
@@ -43,23 +43,23 @@ texture = ExtResource("2_y3ayg")
 
 [node name="feuille_indice_lesard" type="Sprite2D" parent="Node2D"]
 material = SubResource("CanvasItemMaterial_5pjar")
-position = Vector2(298.99997, 227)
+position = Vector2(304.99976, 226.69226)
 rotation = -0.20295762
 scale = Vector2(0.055955026, 0.056269888)
 texture = ExtResource("3_f20g2")
 
 [node name="main_sang" type="Sprite2D" parent="Node2D"]
 material = SubResource("CanvasItemMaterial_wy2u1")
-position = Vector2(285.99997, 253)
+position = Vector2(286.46146, 252.69232)
 rotation = -0.20295762
 scale = Vector2(0.055955026, 0.056269888)
 texture = ExtResource("3_aangv")
 
 [node name="bouton_retour" type="TextureButton" parent="."]
-offset_left = 74.00002
-offset_top = 513.0
-offset_right = 1282.0
-offset_bottom = 838.0
+offset_left = 36.000023
+offset_top = 550.0
+offset_right = 1244.0
+offset_bottom = 875.0
 scale = Vector2(0.21, 0.21)
 texture_normal = ExtResource("4_f20g2")
 

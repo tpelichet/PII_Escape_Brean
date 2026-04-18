@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://27urf5corqqx"]
+[gd_scene load_steps=23 format=3 uid="uid://27urf5corqqx"]
 
 [ext_resource type="Script" uid="uid://b0syqxsbtwjw0" path="res://Reception.gd" id="1_brldv"]
 [ext_resource type="Texture2D" uid="uid://cxxmeajhp4h5j" path="res://design/Salle/Reception.png" id="2_4o4qv"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://e3o5mnssd0pn" path="res://design/Objet/Horloge/Aiguilles/aig_hippopotame.png" id="5_7bbaw"]
 [ext_resource type="Texture2D" uid="uid://d4jew4ry2djeq" path="res://design/Objet/tel.png" id="5_34jk5"]
 [ext_resource type="Texture2D" uid="uid://x6jo0fg0x0lj" path="res://design/Objet/fontaine.png" id="5_bssu5"]
-[ext_resource type="Texture2D" uid="uid://3d867fqq07s3" path="res://design/Objet/glace.png" id="6_28qtf"]
+[ext_resource type="Texture2D" uid="uid://chffmnlfdtyx5" path="res://design/Objet/glace.png" id="6_28qtf"]
 [ext_resource type="Texture2D" uid="uid://c4bb7ihayu54v" path="res://design/Perso/Rec.png" id="8_7bbaw"]
 [ext_resource type="Texture2D" uid="uid://b8a3e1347qsil" path="res://design/Objet/pot_vide.png" id="8_yee51"]
 [ext_resource type="Texture2D" uid="uid://b4gqm44ka8nri" path="res://design/Objet/pot_bonbon.png" id="9_wdb1e"]
@@ -18,12 +18,16 @@
 [ext_resource type="AudioStream" uid="uid://b3ohsysqis6k7" path="res://son/sonnerie.wav" id="14_bssu5"]
 [ext_resource type="AudioStream" uid="uid://crt102vlc37bk" path="res://son/succes.mp3" id="17_7bbaw"]
 [ext_resource type="AudioStream" uid="uid://b85x3g8oscok5" path="res://son/glace.mp3" id="18_4fnyb"]
+[ext_resource type="Texture2D" uid="uid://ciklhob1bisg1" path="res://design/Objet/indice_Dora.png" id="19_ixu2l"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4fnyb"]
 light_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bssu5"]
 bg_color = Color(0, 0, 0, 0.7254902)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0dfkx"]
+light_mode = 1
 
 [node name="Reception" type="Node2D"]
 script = ExtResource("1_brldv")
@@ -186,6 +190,13 @@ stream = ExtResource("17_7bbaw")
 
 [node name="son_glace" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("18_4fnyb")
+
+[node name="indice_Dora" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_0dfkx")
+position = Vector2(203, 423)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("19_ixu2l")
 
 [connection signal="pressed" from="porte_exterieur_fermee" to="." method="_on_porte_exterieur_fermee_pressed"]
 [connection signal="pressed" from="aiguille_hippopotame" to="." method="_on_aiguille_hippopotame_pressed"]

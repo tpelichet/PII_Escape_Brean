@@ -1,28 +1,25 @@
 extends Node
 class_name Data
 
-# Variables HOPITAL
+# Variables de tout l'HOPITAL :
 static var lumiere = true
-# Bonbons :
 static var bonbon_menthe = 0
 static var bonbon_caramel = 0
 static var bonbon_pomme = 0
 static var bonbon_orange = 0
 static var bonbon_fraise = 0
 
-
-# Variables salle d'attente
+# Variables salle d'attente :
 static var gm_en_vie = true
 static var dialogue_gm_1 = false
 static var choix_Lisa = false
 static var porte_Dubois0_ouverte = false
 
-# Variables reception
+# Variables reception :
 static var dialogue_recep_jour = false
-static var dialogue_recep_nuit = false
 static var bloc_de_glace = true
 
-# HORLOGE :
+# Variables HORLOGE :
 static var decouverte_inventaire = false
 # Angles des aiguilles sur l'horloge :
 static var angle_mante = 0
