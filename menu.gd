@@ -13,6 +13,7 @@ func _on_jouer_pressed() -> void:
 	create_tween().tween_property($ecran_noir, "modulate:a", 1.0, 3.0)
 	baisser_musique_progressivement()
 	await get_tree().create_timer(3.0).timeout
+	Data.reset_partie()
 	get_tree().change_scene_to_file("res://Salle_Attente.tscn")
 
 func _on_quitter_pressed() -> void:

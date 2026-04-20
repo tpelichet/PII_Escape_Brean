@@ -62,3 +62,67 @@ static var sac_lesard = false
 static var sac_lion = false
 
 static var aiguille_selectionnee = false
+
+# Fonction de rénitialisation de toutes les variables de l'hôpital si un joueur veut faire une nouvelle partie :
+static func reset_partie() : 
+	# Variables de tout l'HOPITAL :
+	lumiere = true
+	bonbon_menthe = 0
+	bonbon_caramel = 0
+	bonbon_pomme = 0
+	bonbon_orange = 0
+	bonbon_fraise = 0
+
+	# Variables salle d'attente :
+	gm_en_vie = true
+	dialogue_gm_1 = false
+	choix_Lisa = false
+	porte_Dubois0_ouverte = false
+
+	# Variables reception :
+	dialogue_recep_jour = false
+	bloc_de_glace = true
+
+	# Variables HORLOGE :
+	decouverte_inventaire = false
+	# Angles des aiguilles sur l'horloge :
+	angle_mante = 0
+	angle_hippopotame = PI/6
+	angle_poisson = 2*PI/6
+	angle_araignee = 3*PI/6
+	angle_papillon = 11*PI/6
+	angle_souris = 5*PI/6
+	angle_creniere = 6*PI/6
+	angle_chauve_souris = 7*PI/6
+	angle_chat = 11.95*PI/6
+	angle_hippocampe = 9*PI/6
+	angle_lesard = 10*PI/6
+	angle_lion = 11*PI/6
+	# Aiguilles sur l'horloge :
+	aiguille_mante = false
+	aiguille_hippopotame = false
+	aiguille_poisson = false
+	aiguille_araignee = false
+	aiguille_papillon = true
+	aiguille_souris = false
+	aiguille_creniere = false
+	aiguille_chauve_souris = false
+	aiguille_chat = true
+	aiguille_hippocampe = false
+	aiguille_lesard = false
+	aiguille_lion = false
+	# Aiguilles dans le sac :
+	sac_mante = false
+	sac_hippopotame = false
+	sac_poisson = false
+	sac_araignee = false
+	sac_papillon = false
+	sac_souris = false
+	sac_creniere = false
+	sac_chauve_souris = false
+	sac_chat = false
+	sac_hippocampe = false
+	sac_lesard = false
+	sac_lion = false
+
+	aiguille_selectionnee = false

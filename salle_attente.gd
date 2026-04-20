@@ -177,6 +177,7 @@ func lire_etape():
 			afficher_message(etape["quoi"])
 
 		"action":
+			dialogue_actif = true
 			match etape["nom"]:
 				"ouvrir_porte":
 					$toc_toc.play()
@@ -184,14 +185,17 @@ func lire_etape():
 					$son_porte.play()
 					await get_tree().create_timer(0.8).timeout 
 					$porte_ouverte.visible = true
+					dialogue_actif = false
 				"direction_Exterieur":
 					create_tween().tween_property($ecran_noir, "modulate:a", 1.0, 2.0)
 					await get_tree().create_timer(2.0).timeout
+					dialogue_actif = false
 					get_tree().change_scene_to_file("res://Exterieur.tscn")
 					return
 				"direction_Lisa":
 					create_tween().tween_property($ecran_noir, "modulate:a", 1.0, 2.0)
 					await get_tree().create_timer(2.0).timeout
+					dialogue_actif = false
 					get_tree().change_scene_to_file("res://chambres.tscn")
 					return
 			etape_actuelle += 1
@@ -266,7 +270,6 @@ func _input(event):
 func mourir_mamie():
 	$gm_morte.visible = false
 	boite_dialogue.visible = false
-	Data.gm_en_vie = false 
 	dialogue_actif = false
 
 # Interrupteur :
@@ -304,6 +307,7 @@ func _on_interrupteur_1_pressed() -> void:
 			5:
 				$gm_peur.visible = false
 				$gm_morte.visible = true
+				Data.gm_en_vie = false 
 				afficher_message("Mamie : Argh...")
 				await get_tree().create_timer(2.0).timeout
 				mourir_mamie()
@@ -362,4 +366,3 @@ func _on_porte_dubois_0_ouverte_pressed() -> void:
 		await get_tree().create_timer(8.0).timeout
 		dialogue_actif = false
 		get_tree().change_scene_to_file("res://menu.tscn")
-		
